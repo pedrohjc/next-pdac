@@ -428,7 +428,9 @@ h2{font-size:clamp(34px,4.4vw,60px)}
 .cd b i.fa{animation:flipA .16s linear}.cd b i.fb{animation:flipB .16s linear}
 .cd b i::after{content:"";position:absolute;left:0;right:0;top:50%;height:1px;background:rgba(0,0,0,.6)}
 .cd small{font-family:var(--sans);font-size:13px;letter-spacing:0;text-transform:none;color:var(--dim);margin-top:7px}
-.cd.when{padding-left:12px;font-size:15px;white-space:nowrap}
+/* as placas têm tamanho fixo; quem se ajusta é o texto da data e do local */
+.cd:not(.when),.cd b i{flex:none}
+.cd.when{flex:1 1 auto;min-width:0;padding-left:12px;font-size:15px}
 .nm-head{flex-wrap:wrap;row-gap:4px}
 .nm-label{flex-basis:100%;font-family:var(--sans);font-size:14px;letter-spacing:0;text-transform:none;color:var(--dim)}
 .nm-name b{white-space:nowrap}
@@ -503,10 +505,10 @@ summary .pm{border-radius:6px}
   .nav .btn{width:44px;padding:0;justify-content:center}
   .globe-box{top:40px;right:-55%;width:150%}
   .hero .ctas .btn{flex:1;justify-content:center}
-  .cd{min-width:0;flex:1;padding:12px 10px 10px}
+  .cd{min-width:0;padding:0}
   .cd b{font-size:0}
   .cd b i{width:26px;height:36px;font-size:21px}
-  .countdown{flex-wrap:wrap}
+  .countdown{flex-wrap:wrap;gap:12px}
   .cd.when{padding-left:0;margin-top:6px}
   .cd.when{flex-basis:100%}
   .fields{grid-template-columns:1fr}
