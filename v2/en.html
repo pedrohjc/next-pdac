@@ -1083,7 +1083,7 @@ summary .pm{border-radius:6px}
 
 <script src="https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/dist/topojson-client.min.js"></script>
 <script src="config.js?v=contact-20261118"></script>
-<script src="missoes.js?v=20261203"></script>
+<script src="missoes.js?v=20261203b"></script>
 <script>
 // ===== Config ===== (número do WhatsApp e endereço do CRM ficam em config.js; o calendário, em missoes.js)
 const {WHATSAPP_NUMBER = '', CRM_URL = ''} = window.NEXT_CONFIG || {};
@@ -1715,8 +1715,9 @@ const globe = (function(){
     $('ev-st').textContent = status(m, k)[1];
     $('ev-nome').textContent = nomeAno(m);
     $('ev-datas').textContent = M.datas(m);
-    const dias = Math.ceil((M.inicio(m) - Date.now()) / 864e5);
-    $('ev-dias').textContent = dias > 0 ? TXT.dias(dias, !!m.mes) : TXT.emAndamento;
+    // mesma conta do contador do topo (dias inteiros que faltam)
+    const falta = M.inicio(m) - Date.now();
+    $('ev-dias').textContent = falta > 0 ? TXT.dias(Math.max(1, Math.floor(falta / 864e5)), !!m.mes) : TXT.emAndamento;
     $('ev-onde').textContent = [m.local, M.txt(m, 'cidade'), M.txt(m, 'pais')].filter(Boolean).join(', ');
     $('ev-sobre').textContent = m.sobre ? M.txt(m, 'sobre') : '';
     clearTimeout(timer); pausado = true;
