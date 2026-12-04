@@ -387,18 +387,17 @@ a.f-next:hover{border-color:var(--orange)}
 .board-note{margin-top:16px;color:var(--dim);font-size:14px}
 .brow:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
 /* cartão da feira: "vidro líquido" que abre ao tocar numa linha do painel.
-   Camadas: vidro (fundo quase transparente + desfoque), borda de luz (::before), brilho que segue o cursor (::after).
+   Camadas: vidro (fundo quase transparente + desfoque) e borda de luz (::before).
    No Chrome/Edge a borda também entorta o que está atrás, como uma lente (filtro #ev-lente, montado no JS). */
-.ev{--amber:#FFC531;--mx:30%;--my:0%;position:fixed;inset:0;margin:auto;width:min(500px,calc(100vw - 32px));max-height:calc(100dvh - 32px);overflow:auto;padding:32px 32px 28px;border:0;border-radius:30px;color:var(--text);isolation:isolate;
+.ev{--amber:#FFC531;position:fixed;inset:0;margin:auto;width:min(500px,calc(100vw - 32px));max-height:calc(100dvh - 32px);overflow:auto;padding:32px 32px 28px;border:0;border-radius:30px;color:var(--text);isolation:isolate;
   background:linear-gradient(140deg,rgba(255,255,255,.16),rgba(255,255,255,.035) 42%,rgba(255,255,255,.02) 60%,rgba(140,160,255,.08)),rgba(12,16,34,.34);
   -webkit-backdrop-filter:blur(16px) saturate(1.9) brightness(1.08);backdrop-filter:blur(16px) saturate(1.9) brightness(1.08);
   box-shadow:inset 0 1px 0 rgba(255,255,255,.5),inset 0 -1px 0 rgba(255,255,255,.12),inset 0 22px 44px -26px rgba(255,255,255,.28),inset 0 -30px 50px -40px rgba(140,160,255,.35),
     0 1px 0 rgba(255,255,255,.04),0 40px 90px -24px rgba(0,0,0,.75)}
 .ev.lente{backdrop-filter:url(#ev-lente) blur(9px) saturate(1.9) brightness(1.08)}
-.ev::before,.ev::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none}
+.ev::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none}
 .ev::before{z-index:-1;padding:1.5px;background:linear-gradient(135deg,rgba(255,255,255,.85),rgba(255,255,255,.14) 22%,rgba(255,255,255,0) 45%,rgba(255,255,255,.06) 70%,rgba(255,255,255,.55));
   -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
-.ev::after{z-index:-1;background:radial-gradient(380px circle at var(--mx) var(--my),rgba(255,255,255,.13),transparent 62%)}
 .ev::backdrop{background:radial-gradient(520px 380px at 42% 42%,rgba(234,104,13,.28),transparent 70%),radial-gradient(460px 360px at 62% 62%,rgba(100,134,255,.24),transparent 70%),rgba(4,6,14,.42)}
 .ev[open]{animation:evAbre .55s cubic-bezier(.3,1.45,.5,1)}
 .ev[open]::backdrop{animation:evFundo .4s ease-out}
@@ -419,7 +418,11 @@ a.f-next:hover{border-color:var(--orange)}
 .ev-sobre{color:#D3D8E4;font-size:16px;line-height:1.6;max-width:56ch}
 .ev .btn{width:100%;justify-content:center;margin-top:24px;height:54px;border-radius:18px;background:linear-gradient(180deg,#F79A55,#EA680D 55%,#D85C08);
   box-shadow:inset 0 1px 0 rgba(255,255,255,.5),inset 0 -2px 8px rgba(120,40,0,.35),0 14px 34px -12px rgba(234,104,13,.85)}
-.ev .btn:hover{filter:brightness(1.08)}
+.ev .btn{position:relative;transition:none}
+.ev .btn::after{content:"";position:absolute;inset:0;border-radius:inherit;background:rgba(255,255,255,.1);opacity:0;transition:opacity .25s;pointer-events:none}
+.ev .btn.btn-primary:hover{background:linear-gradient(180deg,#F79A55,#EA680D 55%,#D85C08);transform:none;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.5),inset 0 -2px 8px rgba(120,40,0,.35),0 14px 34px -12px rgba(234,104,13,.85)}
+.ev .btn:hover::after{opacity:1}
 
 /* seletor de missão no formulário */
 .select-wrap{position:relative}
@@ -1777,12 +1780,6 @@ const globe = (function(){
     document.getElementById('ev-desloc').setAttribute('scale', 46);
   }
   new ResizeObserver(() => { if (ev.open) lente(); }).observe(ev);
-  // o brilho do vidro acompanha o cursor
-  ev.addEventListener('pointermove', e => {
-    const r = ev.getBoundingClientRect();
-    ev.style.setProperty('--mx', ((e.clientX - r.left) / r.width * 100).toFixed(1) + '%');
-    ev.style.setProperty('--my', ((e.clientY - r.top) / r.height * 100).toFixed(1) + '%');
-  });
   ev.addEventListener('close', () => {
     pausado = false; agendar();
     // o painel pode ter virado de página enquanto o cartão estava aberto
