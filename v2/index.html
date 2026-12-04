@@ -385,6 +385,29 @@ a.f-next:hover{border-color:var(--orange)}
 .st-soon i{color:var(--orange2)}
 .st-tba i{color:var(--dim)}
 .board-note{margin-top:16px;color:var(--dim);font-size:14px}
+.brow:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
+/* cartão da feira: abre ao tocar numa linha do painel */
+.ev{--amber:#FFC531;position:fixed;inset:0;margin:auto;width:min(500px,calc(100vw - 32px));max-height:calc(100dvh - 32px);overflow:auto;padding:30px 30px 26px;border-radius:20px;color:var(--text);
+  background:linear-gradient(160deg,rgba(40,48,80,.55),rgba(12,16,32,.62));border:1px solid rgba(255,255,255,.14);
+  -webkit-backdrop-filter:blur(26px) saturate(1.5);backdrop-filter:blur(26px) saturate(1.5);
+  box-shadow:inset 0 1px rgba(255,255,255,.12),0 40px 90px -30px rgba(0,0,0,.85)}
+.ev::backdrop{background:rgba(4,6,14,.5);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
+.ev[open]{animation:evAbre .32s cubic-bezier(.2,.8,.3,1)}
+.ev[open]::backdrop{animation:evFundo .32s ease-out}
+@keyframes evAbre{from{opacity:0;transform:translateY(14px) scale(.97)}}
+@keyframes evFundo{from{opacity:0}}
+.ev-x{position:absolute;top:14px;right:14px;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;color:var(--muted);font-size:24px;line-height:1;transition:background .2s,color .2s}
+.ev-x:hover{background:rgba(255,255,255,.08);color:var(--text)}
+.ev-meta{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px;padding-right:40px}
+.ev-meta span{padding:5px 10px;border-radius:999px;border:1px solid rgba(255,255,255,.16);font-size:11px;color:var(--muted)}
+.ev-meta .ev-st{border-color:rgba(255,197,49,.45);color:var(--amber)}
+.ev h3{font-size:32px;font-stretch:112%;padding-right:30px}
+.ev-info{display:grid;grid-template-columns:repeat(2,auto);justify-content:start;gap:14px 40px;margin:20px 0;padding:16px 0;border-block:1px solid rgba(255,255,255,.1)}
+.ev-info .ev-onde{grid-column:1/-1}
+.ev-info dt{color:var(--dim);font-size:13px}
+.ev-info dd{font-size:15px;line-height:1.4}
+.ev-sobre{color:#C9CEDB;font-size:16px;line-height:1.6;max-width:56ch}
+.ev .btn{width:100%;justify-content:center;margin-top:24px}
 
 /* seletor de missão no formulário */
 .select-wrap{position:relative}
@@ -574,6 +597,8 @@ summary .pm{border-radius:6px}
   .board{--th:22px;padding:18px 12px 14px;margin:0 -4px}
   .board-title{font-size:22px}
   .board-pages button{min-width:42px;height:38px}
+  .ev{padding:24px 20px 20px}
+  .ev h3{font-size:26px}
   .board-title svg{width:28px;height:28px;padding:5px}
   .board-head,.brow{grid-template-columns:9fr 10fr;gap:6px 10px}
   .board-head .c-feira,.board-head .c-setor,.board-head .c-status{display:none}
@@ -590,6 +615,8 @@ summary .pm{border-radius:6px}
   .cd i.xb .m.pc,.cd i.xb .m.pd{animation:someB .45s ease-out both!important}
   .cd i.xa .m:not(.pc):not(.pd){animation:surgeA .45s ease-out both!important}
   .cd i.xb .m:not(.pc):not(.pd){animation:surgeB .45s ease-out both!important}
+  /* cartão da feira: só aparece, sem subir */
+  .ev[open]{animation:evFundo .3s ease-out both!important}
 }
 @keyframes someA{from{visibility:visible;opacity:1}to{visibility:visible;opacity:0}}
 @keyframes someB{from{visibility:visible;opacity:1}to{visibility:visible;opacity:0}}
@@ -686,12 +713,22 @@ summary .pm{border-radius:6px}
       <div class="board-head mono" aria-hidden="true">
         <span class="c-data">Data</span><span class="c-dest">Destino</span><span class="c-feira">Feira</span><span class="c-setor">Setor</span><span class="c-status">Status</span>
       </div>
-      <div class="board-rows" id="board-rows" aria-hidden="true"></div>
-      <!-- versão para leitores de tela: a lista completa, sem animação -->
-      <ul class="sr-only" id="board-list"></ul>
+      <div class="board-rows" id="board-rows"></div>
     </div>
-    <p class="board-note">Toque numa missão para montar a sua.</p>
+    <p class="board-note">Toque numa missão para ver os detalhes.</p>
   </div>
+  <dialog class="ev" id="ev" aria-labelledby="ev-nome">
+    <button class="ev-x" type="button" id="ev-x" aria-label="Fechar">×</button>
+    <p class="ev-meta mono"><span id="ev-setor"></span><span class="ev-st" id="ev-st"></span></p>
+    <h3 id="ev-nome"></h3>
+    <dl class="ev-info">
+      <div><dt>Quando</dt><dd id="ev-datas"></dd></div>
+      <div><dt>Faltam</dt><dd id="ev-dias"></dd></div>
+      <div class="ev-onde"><dt>Onde</dt><dd id="ev-onde"></dd></div>
+    </dl>
+    <p class="ev-sobre" id="ev-sobre"></p>
+    <button class="btn btn-primary" type="button" id="ev-cta">Montar minha missão</button>
+  </dialog>
 </section>
 
 <!-- POR DENTRO DA MISSÃO -->
@@ -1060,7 +1097,8 @@ const TXT = {
   missaoLinha: m => `Tenho interesse na missão *${m}*.`,
   missaoIndefinida: 'Quero conhecer as próximas missões da Next.',
   missaoNaoSei: 'Ainda não sei',
-  pronto: 'Pronto para enviar ✓', de: 'de', pagina: 'Página'
+  pronto: 'Pronto para enviar ✓', de: 'de', pagina: 'Página',
+  dias: (n, aprox) => (aprox ? 'Cerca de ' : '') + (n === 1 ? '1 dia' : `${n} dias`), emAndamento: 'Acontecendo agora'
 };
 
 const waLink = text => `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`;
@@ -1666,9 +1704,39 @@ const globe = (function(){
     : [['data', 9, m => M.curta(m)], ['dest', 10, m => M.txt(m, 'cidade')], ['feira', 16, m => m.painel],
        ['setor', 12, m => M.setor(m)], ['status', 10, (m, k) => status(m, k)[1]]];
 
-  // lista acessível, completa e sem animação
-  document.getElementById('board-list').innerHTML = lista.map(m =>
-    `<li>${nomeAno(m)} · ${M.txt(m, 'cidade')}, ${M.txt(m, 'pais')} · ${M.datas(m)} · ${M.setor(m)}</li>`).join('');
+  // cartão da feira
+  const ev = document.getElementById('ev'), $ = id => document.getElementById(id);
+  let evId = null, evLinha = null;
+  function abrirEvento(row){
+    const k = lista.findIndex(m => m.id === row.dataset.id), m = lista[k];
+    if (!m) return;
+    evId = m.id; evLinha = row;
+    $('ev-setor').textContent = M.setor(m);
+    $('ev-st').textContent = status(m, k)[1];
+    $('ev-nome').textContent = nomeAno(m);
+    $('ev-datas').textContent = M.datas(m);
+    // mesma conta do contador do topo (dias inteiros que faltam)
+    const falta = M.inicio(m) - Date.now();
+    $('ev-dias').textContent = falta > 0 ? TXT.dias(Math.max(1, Math.floor(falta / 864e5)), !!m.mes) : TXT.emAndamento;
+    $('ev-onde').textContent = [m.local, M.txt(m, 'cidade'), M.txt(m, 'pais')].filter(Boolean).join(', ');
+    $('ev-sobre').textContent = m.sobre ? M.txt(m, 'sobre') : '';
+    clearTimeout(timer); pausado = true;
+    ev.showModal();
+  }
+  ev.addEventListener('close', () => {
+    pausado = false; agendar();
+    // o painel pode ter virado de página enquanto o cartão estava aberto
+    if (evLinha && evLinha.dataset.id) evLinha.focus({preventScroll: true});
+  });
+  $('ev-x').addEventListener('click', () => ev.close());
+  // tocar fora do cartão fecha
+  ev.addEventListener('click', e => { if (e.target === ev){ const r = ev.getBoundingClientRect();
+    if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) ev.close(); } });
+  $('ev-cta').addEventListener('click', () => {
+    evLinha = null; ev.close();
+    escolherMissao(evId);
+    document.getElementById('missao').scrollIntoView({behavior: reduceMotion ? 'auto' : 'smooth'});
+  });
 
   let pagina = 0, timer, pausado = false, visivel = false, escolheu = false, cols;
   const fila = [];   // letras que ainda estão girando: {el, alvo, voltas}
@@ -1690,13 +1758,15 @@ const globe = (function(){
       row.className = 'brow';
       cols.forEach(([nome, n]) => {
         const c = document.createElement('div'); c.className = 'flap c-' + nome;
+        c.setAttribute('aria-hidden', 'true');
         for (let j = 0; j < n; j++) c.append(document.createElement('i'));
         row.append(c);
       });
-      row.addEventListener('click', () => {
-        if (!row.dataset.id) return;
-        escolherMissao(row.dataset.id);
-        document.getElementById('missao').scrollIntoView({behavior: reduceMotion ? 'auto' : 'smooth'});
+      // cada linha é um botão; o nome lido pelo leitor de tela vem do aria-label, não das letras
+      row.setAttribute('role', 'button');
+      row.addEventListener('click', () => { if (row.dataset.id) abrirEvento(row); });
+      row.addEventListener('keydown', e => {
+        if ((e.key === 'Enter' || e.key === ' ') && row.dataset.id){ e.preventDefault(); abrirEvento(row); }
       });
       rowsBox.append(row);
     }
@@ -1712,6 +1782,9 @@ const globe = (function(){
       const k = p * POR_PAGINA + r, m = lista[k];
       row.dataset.id = m ? m.id : '';
       row.style.visibility = m || r < lista.length ? '' : 'hidden';
+      row.tabIndex = m ? 0 : -1;
+      if (m) row.setAttribute('aria-label', `${nomeAno(m)} · ${M.txt(m, 'cidade')}, ${M.txt(m, 'pais')} · ${M.datas(m)} · ${M.setor(m)}`);
+      else row.removeAttribute('aria-label');
       row.querySelectorAll('.flap').forEach((cel, c) => {
         const [nome, n, fn] = cols[c];
         if (nome === 'status') cel.className = 'flap c-status' + (m ? ' st-' + status(m, k)[0] : '');
@@ -1740,7 +1813,7 @@ const globe = (function(){
   }, 60);
   function agendar(){
     clearTimeout(timer);
-    if (pausado || escolheu || !visivel || paginas < 2) return;
+    if (pausado || escolheu || ev.open || !visivel || paginas < 2) return;
     timer = setTimeout(() => { mostrar((pagina + 1) % paginas); agendar(); }, 8000);
   }
   const board = document.getElementById('board');
