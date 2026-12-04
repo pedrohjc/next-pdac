@@ -386,28 +386,40 @@ a.f-next:hover{border-color:var(--orange)}
 .st-tba i{color:var(--dim)}
 .board-note{margin-top:16px;color:var(--dim);font-size:14px}
 .brow:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
-/* cartão da feira: abre ao tocar numa linha do painel */
-.ev{--amber:#FFC531;position:fixed;inset:0;margin:auto;width:min(500px,calc(100vw - 32px));max-height:calc(100dvh - 32px);overflow:auto;padding:30px 30px 26px;border-radius:20px;color:var(--text);
-  background:linear-gradient(160deg,rgba(40,48,80,.55),rgba(12,16,32,.62));border:1px solid rgba(255,255,255,.14);
-  -webkit-backdrop-filter:blur(26px) saturate(1.5);backdrop-filter:blur(26px) saturate(1.5);
-  box-shadow:inset 0 1px rgba(255,255,255,.12),0 40px 90px -30px rgba(0,0,0,.85)}
-.ev::backdrop{background:rgba(4,6,14,.5);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
-.ev[open]{animation:evAbre .32s cubic-bezier(.2,.8,.3,1)}
-.ev[open]::backdrop{animation:evFundo .32s ease-out}
-@keyframes evAbre{from{opacity:0;transform:translateY(14px) scale(.97)}}
+/* cartão da feira: "vidro líquido" que abre ao tocar numa linha do painel.
+   Camadas: vidro (fundo quase transparente + desfoque), borda de luz (::before), brilho que segue o cursor (::after).
+   No Chrome/Edge a borda também entorta o que está atrás, como uma lente (filtro #ev-lente, montado no JS). */
+.ev{--amber:#FFC531;--mx:30%;--my:0%;position:fixed;inset:0;margin:auto;width:min(500px,calc(100vw - 32px));max-height:calc(100dvh - 32px);overflow:auto;padding:32px 32px 28px;border:0;border-radius:30px;color:var(--text);isolation:isolate;
+  background:linear-gradient(140deg,rgba(255,255,255,.16),rgba(255,255,255,.035) 42%,rgba(255,255,255,.02) 60%,rgba(140,160,255,.08)),rgba(12,16,34,.34);
+  -webkit-backdrop-filter:blur(16px) saturate(1.9) brightness(1.08);backdrop-filter:blur(16px) saturate(1.9) brightness(1.08);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.5),inset 0 -1px 0 rgba(255,255,255,.12),inset 0 22px 44px -26px rgba(255,255,255,.28),inset 0 -30px 50px -40px rgba(140,160,255,.35),
+    0 1px 0 rgba(255,255,255,.04),0 40px 90px -24px rgba(0,0,0,.75)}
+.ev.lente{backdrop-filter:url(#ev-lente) blur(9px) saturate(1.9) brightness(1.08)}
+.ev::before,.ev::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none}
+.ev::before{z-index:-1;padding:1.5px;background:linear-gradient(135deg,rgba(255,255,255,.85),rgba(255,255,255,.14) 22%,rgba(255,255,255,0) 45%,rgba(255,255,255,.06) 70%,rgba(255,255,255,.55));
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
+.ev::after{z-index:-1;background:radial-gradient(380px circle at var(--mx) var(--my),rgba(255,255,255,.13),transparent 62%)}
+.ev::backdrop{background:radial-gradient(520px 380px at 42% 42%,rgba(234,104,13,.28),transparent 70%),radial-gradient(460px 360px at 62% 62%,rgba(100,134,255,.24),transparent 70%),rgba(4,6,14,.42)}
+.ev[open]{animation:evAbre .55s cubic-bezier(.3,1.45,.5,1)}
+.ev[open]::backdrop{animation:evFundo .4s ease-out}
+@keyframes evAbre{from{opacity:0;transform:scale(.88);filter:blur(8px)}60%{opacity:1;filter:none}}
 @keyframes evFundo{from{opacity:0}}
-.ev-x{position:absolute;top:14px;right:14px;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;color:var(--muted);font-size:24px;line-height:1;transition:background .2s,color .2s}
-.ev-x:hover{background:rgba(255,255,255,.08);color:var(--text)}
-.ev-meta{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px;padding-right:40px}
-.ev-meta span{padding:5px 10px;border-radius:999px;border:1px solid rgba(255,255,255,.16);font-size:11px;color:var(--muted)}
-.ev-meta .ev-st{border-color:rgba(255,197,49,.45);color:var(--amber)}
-.ev h3{font-size:32px;font-stretch:112%;padding-right:30px}
-.ev-info{display:grid;grid-template-columns:repeat(2,auto);justify-content:start;gap:14px 40px;margin:20px 0;padding:16px 0;border-block:1px solid rgba(255,255,255,.1)}
+.ev-x{position:absolute;top:16px;right:16px;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;color:var(--text);font-size:22px;line-height:1;
+  background:rgba(255,255,255,.08);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),inset 0 -1px 0 rgba(255,255,255,.06);transition:background .2s,transform .2s}
+.ev-x:hover{background:rgba(255,255,255,.16);transform:scale(1.06)}
+.ev-meta{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px;padding-right:44px}
+.ev-meta span{padding:6px 12px;border-radius:999px;font-size:11px;color:#D5DAE6;background:rgba(255,255,255,.08);box-shadow:inset 0 1px 0 rgba(255,255,255,.28)}
+.ev-meta .ev-st{color:var(--amber);background:rgba(255,197,49,.12);box-shadow:inset 0 1px 0 rgba(255,220,130,.4)}
+.ev h3{font-size:34px;font-stretch:112%;padding-right:30px;text-shadow:0 2px 24px rgba(0,0,0,.35)}
+.ev-info{display:grid;grid-template-columns:repeat(2,auto);justify-content:start;gap:14px 44px;margin:22px 0 20px;padding:16px 20px;border-radius:18px;
+  background:rgba(4,8,20,.28);box-shadow:inset 0 1px 3px rgba(0,0,0,.35),inset 0 -1px 0 rgba(255,255,255,.1)}
 .ev-info .ev-onde{grid-column:1/-1}
-.ev-info dt{color:var(--dim);font-size:13px}
+.ev-info dt{color:#8F97AE;font-size:13px}
 .ev-info dd{font-size:15px;line-height:1.4}
-.ev-sobre{color:#C9CEDB;font-size:16px;line-height:1.6;max-width:56ch}
-.ev .btn{width:100%;justify-content:center;margin-top:24px}
+.ev-sobre{color:#D3D8E4;font-size:16px;line-height:1.6;max-width:56ch}
+.ev .btn{width:100%;justify-content:center;margin-top:24px;height:54px;border-radius:18px;background:linear-gradient(180deg,#F79A55,#EA680D 55%,#D85C08);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.5),inset 0 -2px 8px rgba(120,40,0,.35),0 14px 34px -12px rgba(234,104,13,.85)}
+.ev .btn:hover{filter:brightness(1.08)}
 
 /* seletor de missão no formulário */
 .select-wrap{position:relative}
@@ -597,8 +609,9 @@ summary .pm{border-radius:6px}
   .board{--th:22px;padding:18px 12px 14px;margin:0 -4px}
   .board-title{font-size:22px}
   .board-pages button{min-width:42px;height:38px}
-  .ev{padding:24px 20px 20px}
-  .ev h3{font-size:26px}
+  .ev{padding:26px 20px 20px;border-radius:26px}
+  .ev h3{font-size:27px}
+  .ev-info{padding:14px 16px;gap:12px 28px}
   .board-title svg{width:28px;height:28px;padding:5px}
   .board-head,.brow{grid-template-columns:9fr 10fr;gap:6px 10px}
   .board-head .c-feira,.board-head .c-setor,.board-head .c-status{display:none}
@@ -717,6 +730,13 @@ summary .pm{border-radius:6px}
     </div>
     <p class="board-note">Toque numa missão para ver os detalhes.</p>
   </div>
+  <!-- lente da borda do cartão: o mapa de deslocamento é desenhado no JS, do tamanho do cartão -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <filter id="ev-lente" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+      <feImage id="ev-mapa" x="0" y="0" width="1" height="1" preserveAspectRatio="none" result="mapa"/>
+      <feDisplacementMap in="SourceGraphic" in2="mapa" scale="0" xChannelSelector="R" yChannelSelector="G" id="ev-desloc"/>
+    </filter>
+  </svg>
   <dialog class="ev" id="ev" aria-labelledby="ev-nome">
     <button class="ev-x" type="button" id="ev-x" aria-label="Fechar">×</button>
     <p class="ev-meta mono"><span id="ev-setor"></span><span class="ev-st" id="ev-st"></span></p>
@@ -1722,7 +1742,47 @@ const globe = (function(){
     $('ev-sobre').textContent = m.sobre ? M.txt(m, 'sobre') : '';
     clearTimeout(timer); pausado = true;
     ev.showModal();
+    lente();
   }
+  // borda de lente: só no Chrome/Edge, que aceitam filtro SVG no backdrop-filter; nos outros fica o vidro desfocado
+  const temLente = !!(navigator.userAgentData && navigator.userAgentData.brands.some(b => /Chromium/.test(b.brand)));
+  let lenteTam = '';
+  function lente(){
+    if (!temLente) return;
+    const w = Math.round(ev.offsetWidth), h = Math.round(ev.offsetHeight);
+    if (!w || !h) return;
+    ev.classList.add('lente');
+    if (lenteTam === w + 'x' + h) return;
+    lenteTam = w + 'x' + h;
+    // cada pixel guarda para onde "puxar" o fundo: R = horizontal, G = vertical (128 = parado).
+    // Só a faixa da borda (aro) se mexe, mais forte quanto mais perto da beirada.
+    const raio = parseFloat(getComputedStyle(ev).borderTopLeftRadius) || 30, aro = 34;
+    const cv = document.createElement('canvas'); cv.width = w; cv.height = h;
+    const ctx = cv.getContext('2d'), img = ctx.createImageData(w, h), px = img.data;
+    const cx = w / 2, cy = h / 2, ax = cx - raio, ay = cy - raio;
+    for (let y = 0; y < h; y++) for (let x = 0; x < w; x++){
+      const dx = x + .5 - cx, dy = y + .5 - cy, qx = Math.abs(dx) - ax, qy = Math.abs(dy) - ay;
+      let nx, ny, d;
+      if (qx > 0 && qy > 0){ const l = Math.hypot(qx, qy) || 1; d = raio - l; nx = qx / l; ny = qy / l; }
+      else if (qx > qy){ d = raio - qx; nx = 1; ny = 0; }
+      else { d = raio - qy; nx = 0; ny = 1; }
+      const t = d < aro ? Math.max(0, 1 - d / aro) : 0, f = t * t * 127;
+      const i = (y * w + x) * 4;
+      px[i] = 128 + Math.sign(dx) * nx * f; px[i + 1] = 128 + Math.sign(dy) * ny * f; px[i + 2] = 128; px[i + 3] = 255;
+    }
+    ctx.putImageData(img, 0, 0);
+    const mapa = document.getElementById('ev-mapa');
+    mapa.setAttribute('width', w); mapa.setAttribute('height', h);
+    mapa.setAttribute('href', cv.toDataURL());
+    document.getElementById('ev-desloc').setAttribute('scale', 46);
+  }
+  new ResizeObserver(() => { if (ev.open) lente(); }).observe(ev);
+  // o brilho do vidro acompanha o cursor
+  ev.addEventListener('pointermove', e => {
+    const r = ev.getBoundingClientRect();
+    ev.style.setProperty('--mx', ((e.clientX - r.left) / r.width * 100).toFixed(1) + '%');
+    ev.style.setProperty('--my', ((e.clientY - r.top) / r.height * 100).toFixed(1) + '%');
+  });
   ev.addEventListener('close', () => {
     pausado = false; agendar();
     // o painel pode ter virado de página enquanto o cartão estava aberto
