@@ -440,12 +440,14 @@ h2{font-size:clamp(34px,4.4vw,60px)}
 .cd i.fa .pd{animation:pousaA .22s .2s cubic-bezier(.1,.6,.3,1) both}
 .cd i.fb .pd{animation:pousaB .22s .2s cubic-bezier(.1,.6,.3,1) both}
 /* a metade de baixo escurece enquanto a palheta passa por cima */
-.cd i.fa .d:not(.pd),.cd i.fb .d:not(.pd){animation:sombra .42s linear}
+.cd i.fa .d:not(.pd){animation:sombraA .42s linear}
+.cd i.fb .d:not(.pd){animation:sombraB .42s linear}
 @keyframes caiA{from{visibility:visible;transform:rotateX(0)}to{visibility:visible;transform:rotateX(-90deg);filter:brightness(.6)}}
 @keyframes caiB{from{visibility:visible;transform:rotateX(0)}to{visibility:visible;transform:rotateX(-90deg);filter:brightness(.6)}}
 @keyframes pousaA{from{visibility:visible;transform:rotateX(90deg);filter:brightness(1.5)}to{visibility:visible;transform:rotateX(0)}}
 @keyframes pousaB{from{visibility:visible;transform:rotateX(90deg);filter:brightness(1.5)}to{visibility:visible;transform:rotateX(0)}}
-@keyframes sombra{0%,100%{filter:none}45%{filter:brightness(.55)}}
+@keyframes sombraA{0%,100%{filter:none}45%{filter:brightness(.55)}}
+@keyframes sombraB{0%,100%{filter:none}45%{filter:brightness(.55)}}
 .cd small{font-family:var(--sans);font-size:13px;letter-spacing:0;text-transform:none;color:var(--dim);margin-top:7px}
 /* as placas têm tamanho fixo; quem se ajusta é o texto da data e do local */
 .cd:not(.when),.cd b i{flex:none}
@@ -578,7 +580,16 @@ summary .pm{border-radius:6px}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
   .rv{opacity:1;transform:none}
+  /* contagem: em vez da palheta caindo, o número antigo esmaece e o novo surge com um brilho; nada se mexe */
+  .cd i.xa .m.pc,.cd i.xa .m.pd{animation:someA .45s ease-out both!important}
+  .cd i.xb .m.pc,.cd i.xb .m.pd{animation:someB .45s ease-out both!important}
+  .cd i.xa .m:not(.pc):not(.pd){animation:surgeA .45s ease-out both!important}
+  .cd i.xb .m:not(.pc):not(.pd){animation:surgeB .45s ease-out both!important}
 }
+@keyframes someA{from{visibility:visible;opacity:1}to{visibility:visible;opacity:0}}
+@keyframes someB{from{visibility:visible;opacity:1}to{visibility:visible;opacity:0}}
+@keyframes surgeA{from{opacity:.1;filter:brightness(2)}to{opacity:1;filter:none}}
+@keyframes surgeB{from{opacity:.1;filter:brightness(2)}to{opacity:1;filter:none}}
 </style>
 </head>
 <body>
@@ -1112,7 +1123,13 @@ function placas(id, txt){
   [...txt].forEach((ch, k) => {
     const t = el.children[k], m = t._m; if (m.v === ch) return;
     const velho = m.v || ch; m.v = ch;
-    if (!anima || velho === ch){ m.c.textContent = m.d.textContent = m.pc.textContent = m.pd.textContent = ch; return; }
+    if (!el.dataset.v || velho === ch){ m.c.textContent = m.d.textContent = m.pc.textContent = m.pd.textContent = ch; return; }
+    if (!anima){
+      // menos movimento: as palhetas ficam paradas com o número antigo e esmaecem sobre o novo
+      m.c.textContent = m.d.textContent = ch; m.pc.textContent = m.pd.textContent = velho;
+      t.className = t.className === 'xa' ? 'xb' : 'xa';
+      return;
+    }
     // atrás: em cima já o número novo, embaixo ainda o antigo; a palheta de cima (antigo) cai e a de baixo (novo) pousa
     m.c.textContent = ch; m.d.textContent = velho; m.pc.textContent = velho; m.pd.textContent = ch;
     t.className = t.className === 'fa' ? 'fb' : 'fa';
