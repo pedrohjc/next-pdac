@@ -8,17 +8,17 @@
 <meta name="description" content="A Next prepara e acompanha empresas, instituições e delegações em feiras e missões internacionais, do PDAC em Toronto às principais feiras do mundo.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#0E0E0F; --bg2:#151517; --bg3:#1C1C1F;
-  --line:rgba(255,255,255,.08); --line2:rgba(255,255,255,.14);
-  --text:#F4F1EC; --muted:#9A968F; --dim:#6A6762;
+  --bg:#0A0E1B; --bg2:#0F1527; --bg3:#161D35;
+  --line:rgba(170,185,235,.10); --line2:rgba(170,185,235,.18);
+  --text:#EEF0F5; --muted:#99A0B4; --dim:#6B7288;
   --orange:#EA680D; --orange2:#F48A3B; --orange-soft:rgba(234,104,13,.14);
   --blue:#0624A6; --blue-light:#6486FF; --wa:#25D366;
-  --radius:18px;
+  --radius:8px;
   --max:1240px;
-  --sans:"Inter Tight",system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
+  --sans:"Archivo",system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
   --mono:"JetBrains Mono",ui-monospace,Consolas,monospace;
 }
 *{box-sizing:border-box;margin:0;padding:0}
@@ -67,7 +67,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--orange2);outline-of
 
 /* header */
 header{position:fixed;top:0;left:0;right:0;z-index:50;transition:background .3s,border-color .3s,backdrop-filter .3s;border-bottom:1px solid transparent}
-header.scrolled{background:rgba(14,14,15,.72);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-color:var(--line)}
+header.scrolled{background:rgba(10,14,27,.72);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-color:var(--line)}
 .nav{display:flex;align-items:center;justify-content:space-between;height:76px}
 .nav ul{display:flex;gap:34px;list-style:none;font-size:15px;color:var(--muted)}
 .nav ul a:hover{color:var(--text)}
@@ -85,8 +85,8 @@ header.scrolled{background:rgba(14,14,15,.72);backdrop-filter:blur(14px);-webkit
 .hero-bg img{width:100%;height:100%;object-fit:cover;object-position:center 62%;filter:grayscale(.6) contrast(1.08) brightness(.75);transform:scale(1.1);animation:kb 26s cubic-bezier(.2,.6,.3,1) forwards}
 @keyframes kb{to{transform:scale(1)}}
 .hero-bg::after{content:"";position:absolute;inset:0;background:
-  linear-gradient(90deg,rgba(14,14,15,.95) 0%,rgba(14,14,15,.84) 36%,rgba(14,14,15,.55) 68%,rgba(14,14,15,.72) 100%),
-  linear-gradient(180deg,rgba(14,14,15,.7) 0%,transparent 22%,transparent 62%,var(--bg) 100%)}
+  linear-gradient(90deg,rgba(10,14,27,.95) 0%,rgba(10,14,27,.84) 36%,rgba(10,14,27,.55) 68%,rgba(10,14,27,.72) 100%),
+  linear-gradient(180deg,rgba(10,14,27,.7) 0%,transparent 22%,transparent 62%,var(--bg) 100%)}
 .hero-grid{position:relative;z-index:2;display:grid;grid-template-columns:1.2fr 1fr;align-items:center;gap:20px;width:100%}
 .hero h1{font-size:clamp(40px,4.6vw,68px);margin:24px 0 24px}
 .hero h1 .line{display:block;overflow:hidden}
@@ -122,7 +122,7 @@ header.scrolled{background:rgba(14,14,15,.72);backdrop-filter:blur(14px);-webkit
 .gs-2{top:42%;right:-4%}
 .gs-3{bottom:13%;left:2%}
 .hero-stats{display:none;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:10px}
-.hero-stats div{padding:14px 12px 12px;border-radius:14px;border:1px solid var(--line);background:rgba(14,14,15,.5)}
+.hero-stats div{padding:14px 12px 12px;border-radius:14px;border:1px solid var(--line);background:rgba(10,14,27,.5)}
 .hero-stats b{display:block;font-size:22px;font-weight:700;letter-spacing:-.04em;line-height:1;color:var(--orange)}
 .hero-stats span{display:block;margin-top:6px;font-family:var(--mono);font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--dim)}
 
@@ -162,7 +162,7 @@ section{position:relative}
 .person .photo{position:relative;aspect-ratio:1/1;border-radius:16px;overflow:hidden;margin-bottom:16px}
 .person .photo img{width:100%;height:100%;object-fit:cover;object-position:center 30%;filter:grayscale(.35) contrast(1.04);transition:filter .5s,transform .8s cubic-bezier(.2,.8,.2,1)}
 .person:hover .photo img{filter:none;transform:scale(1.04)}
-.person .photo::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 60%,rgba(14,14,15,.45));pointer-events:none}
+.person .photo::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 60%,rgba(10,14,27,.45));pointer-events:none}
 .person h4{font-size:20px;font-weight:600;letter-spacing:-.02em;padding:0 8px}
 .person p{color:var(--muted);font-size:14.5px;padding:0 8px}
 .stats{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}
@@ -261,7 +261,7 @@ section{position:relative}
 .tcard .cap .mono{color:var(--orange2);font-size:11px}
 .tcard h3{font-size:30px;margin:10px 0 8px}
 .tcard p{color:rgba(244,241,236,.78);font-size:15px;line-height:1.45}
-.tcard.real::before{content:"PDAC 2025";position:absolute;top:18px;left:18px;z-index:1;padding:5px 10px;border-radius:999px;background:rgba(14,14,15,.6);backdrop-filter:blur(6px);font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;color:var(--text)}
+.tcard.real::before{content:"PDAC 2025";position:absolute;top:18px;left:18px;z-index:1;padding:5px 10px;border-radius:999px;background:rgba(10,14,27,.6);backdrop-filter:blur(6px);font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;color:var(--text)}
 .tour-bar{height:2px;background:var(--line);border-radius:2px;overflow:hidden}
 .tour-bar i{display:block;height:100%;background:linear-gradient(90deg,var(--orange),var(--orange2));transform-origin:0 50%;transform:scaleX(0)}
 
@@ -277,7 +277,7 @@ section{position:relative}
 /* final bg */
 .final-bg{position:absolute;inset:0;z-index:0;overflow:hidden}
 .final-bg img{width:100%;height:100%;object-fit:cover;object-position:center 60%;opacity:.42}
-.final-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,var(--bg) 0%,rgba(14,14,15,.5) 35%,rgba(14,14,15,.7) 75%,var(--bg) 100%)}
+.final-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,var(--bg) 0%,rgba(10,14,27,.5) 35%,rgba(10,14,27,.7) 75%,var(--bg) 100%)}
 
 /* faq */
 .faq-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:70px}
@@ -390,15 +390,92 @@ a.f-next:hover{border-color:var(--orange)}
 .select-wrap select.filled{border-color:var(--orange)}
 .select-wrap option,.select-wrap optgroup{background:var(--bg2);color:var(--text)}
 
+/* ===== identidade: painel de partidas como fio condutor ===== */
+body::after{display:none}
+.sprog,.scroll-cue,.gstat{display:none}
+h1,h2,h3{font-stretch:118%;letter-spacing:-.025em;line-height:1.04}
+h2{font-size:clamp(34px,4.4vw,60px)}
+.hero h1{font-size:clamp(36px,3.75vw,56px);font-weight:750;font-stretch:112%}
+.hero-grid{grid-template-columns:1.35fr .9fr}
+.accent,.quote em{color:inherit}
+.quote{font-stretch:108%;font-weight:500;letter-spacing:-.02em}
+.quote em{font-style:italic}
+.lead,.f-copy{max-width:54ch}
+.eyebrow{font-family:var(--sans);font-size:15px;font-weight:500;letter-spacing:0;text-transform:none;color:var(--muted)}
+.eyebrow::before{display:none}
+.sec-head h2,.tour-head h2{margin-top:0}
+.final .eyebrow{display:block}
+/* botões: placas, sem brilho */
+.btn{border-radius:8px;font-weight:600}
+.btn-primary,.btn-primary:hover{box-shadow:none}
+.btn-primary:hover{background:#F27A22}
+.btn:hover,.btn-ghost:hover,.btn-wa:hover{transform:none}
+.btn-wa{box-shadow:none}
+.chip{border-radius:8px}
+.chip[aria-pressed="true"]{box-shadow:none}
+.lang,.lang a{border-radius:6px}
+/* sem entradas em cada seção: o momento animado é o topo e o painel */
+.rv{opacity:1;transform:none;transition:none}
+.phases .progress{display:none}
+.phases{border-top-color:var(--line2)}
+/* topo: a contagem usa as mesmas placas do painel */
+.next-mission{max-width:none}
+.countdown{flex-wrap:nowrap;gap:16px}
+.cd{min-width:0;padding:0;border:0;border-radius:0;background:none}
+.cd b{position:relative;display:flex;gap:2px;font-size:0}
+.cd b i{display:grid;place-items:center;width:34px;height:46px;border-radius:3px;background:linear-gradient(180deg,#1A2140 50%,#151B35 50%);font-style:normal;font-family:var(--mono);font-size:28px;font-weight:500;color:var(--text);box-shadow:inset 0 -1px rgba(0,0,0,.5);position:relative}
+.cd b i.fa{animation:flipA .16s linear}.cd b i.fb{animation:flipB .16s linear}
+.cd b i::after{content:"";position:absolute;left:0;right:0;top:50%;height:1px;background:rgba(0,0,0,.6)}
+.cd small{font-family:var(--sans);font-size:13px;letter-spacing:0;text-transform:none;color:var(--dim);margin-top:7px}
+.cd.when{padding-left:12px;font-size:15px;white-space:nowrap}
+.nm-label{font-family:var(--sans);font-size:14px;letter-spacing:0;text-transform:none;color:var(--dim)}
+.nm-name b{font-size:20px;font-stretch:112%}
+.nm-name span{font-family:var(--sans);font-size:14px;letter-spacing:0;text-transform:none;color:var(--muted)}
+.hero-stats{display:block;margin-top:22px;max-width:46ch;color:var(--muted);font-size:15px}
+.hero-stats b{display:inline;font-size:inherit;letter-spacing:0;color:var(--text);font-weight:600}
+.globe-hint{font-size:13px;letter-spacing:0;text-transform:none}
+/* cartões: menos arredondados, sem levantar */
+.pk,.person,.stat,.tcard,.board,.pk-extra,.f-next{border-radius:10px}
+.person .photo{border-radius:6px}
+.pk{background:var(--bg2)}
+.pk h3{font-size:clamp(24px,2.1vw,30px);font-stretch:108%}
+.pk:hover,.person:hover{transform:none}
+.person:hover .photo img{transform:none}
+.pk.featured{background:var(--bg3);border-color:var(--orange)}
+.pk.featured::before{border-radius:4px;font-family:var(--sans);font-size:12.5px;font-weight:600;letter-spacing:0;text-transform:none;top:-13px}
+.pk .lvl i{border-radius:1px}
+.pk .price{font-family:var(--sans);font-size:14px;letter-spacing:0;text-transform:none}
+.stat b{color:var(--text);font-stretch:118%}
+.phase .num{font-family:var(--sans);font-size:15px;letter-spacing:0;color:var(--orange2);font-weight:500}
+.phase-icon{border-radius:8px;box-shadow:none}
+.tcard .cap .mono{font-family:var(--sans);font-size:14px;letter-spacing:0;text-transform:none;font-weight:500}
+.q-label .mono{font-family:var(--mono);letter-spacing:0}
+.field input,.select-wrap select{border-radius:8px}
+details[open] summary .pm{background:none;border-color:var(--orange)}
+details[open] summary .pm::before{background:var(--orange)}
+summary .pm{border-radius:6px}
+.fab::after{display:none}
+.fab{box-shadow:0 10px 30px -10px rgba(0,0,0,.6)}
+.final::before{display:none}
+.final h2{font-size:clamp(40px,6.4vw,96px);max-width:14ch}
+/* rodapé: a próxima missão como uma linha do painel */
+.f-next{background:#070A14;border-color:var(--line2)}
+.f-next .days{background:#151B35;color:#FFC531;border-radius:4px}
+.f-next .days b{font-family:var(--mono);font-weight:500}
+.f-next .days small{font-family:var(--sans);font-size:11px;letter-spacing:0;text-transform:none;color:var(--muted);opacity:1}
+.f-next .mono{font-family:var(--sans);font-size:13px;letter-spacing:0;text-transform:none;color:var(--dim)}
+.f-col h5{font-family:var(--sans);font-size:14px;font-weight:600;letter-spacing:0;text-transform:none;color:var(--text)}
+.board{background:#070A14}
+.flap i{background:linear-gradient(180deg,#1A2140 50%,#151B35 50%)}
+
 /* responsive */
 @media (max-width:1020px){
   .nav ul{display:none}
   .hero-grid{grid-template-columns:1fr}
   .globe-box{position:absolute;top:0;right:-30%;width:120%;max-width:none;margin:0;opacity:.5;pointer-events:none;justify-self:auto}
   .hero-text{position:relative;z-index:2}
-  .hero-bg::after{background:linear-gradient(180deg,rgba(14,14,15,.72) 0%,rgba(14,14,15,.82) 55%,var(--bg) 100%)}
+  .hero-bg::after{background:linear-gradient(180deg,rgba(10,14,27,.72) 0%,rgba(10,14,27,.82) 55%,var(--bg) 100%)}
   .globe-hint,.gstat{display:none}
-  .hero-stats{display:grid}
   .sec-head,.f-grid,.b-grid,.faq-grid{grid-template-columns:1fr;gap:40px}
   .sec-head .lead{justify-self:start}
   .phases,.pk-grid{grid-template-columns:1fr}
@@ -424,7 +501,10 @@ a.f-next:hover{border-color:var(--orange)}
   .globe-box{top:40px;right:-55%;width:150%}
   .hero .ctas .btn{flex:1;justify-content:center}
   .cd{min-width:0;flex:1;padding:12px 10px 10px}
-  .cd b{font-size:24px}
+  .cd b{font-size:0}
+  .cd b i{width:26px;height:36px;font-size:21px}
+  .countdown{flex-wrap:wrap}
+  .cd.when{padding-left:0;margin-top:6px}
   .cd.when{flex-basis:100%}
   .fields{grid-template-columns:1fr}
   .stats{grid-template-columns:1fr 1fr}
@@ -484,7 +564,6 @@ a.f-next:hover{border-color:var(--orange)}
   <symbol id="wa" viewBox="0 0 24 24"><path fill="currentColor" d="M17.47 14.38c-.3-.15-1.75-.86-2.02-.96-.27-.1-.47-.15-.67.15-.2.3-.77.96-.94 1.16-.17.2-.35.22-.65.07-.3-.15-1.25-.46-2.38-1.47-.88-.79-1.47-1.76-1.64-2.06-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.08c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.7.63.71.23 1.36.2 1.87.12.57-.09 1.75-.72 2-1.41.25-.69.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35zM12.04 21.5h-.01a9.4 9.4 0 0 1-4.8-1.32l-.34-.2-3.57.94.95-3.48-.22-.36a9.43 9.43 0 0 1-1.45-5.03c0-5.2 4.24-9.44 9.45-9.44 2.52 0 4.89.99 6.67 2.77a9.37 9.37 0 0 1 2.76 6.68c0 5.21-4.24 9.44-9.44 9.44zm8.03-17.47A11.3 11.3 0 0 0 12.04.7C5.78.7.69 5.79.69 12.05c0 2 .52 3.95 1.52 5.67L.6 23.6l6.02-1.58a11.33 11.33 0 0 0 5.42 1.38h.01c6.26 0 11.35-5.09 11.35-11.35 0-3.03-1.18-5.88-3.33-8.02z"/></symbol>
 </svg>
 
-<div class="sprog" id="sprog" aria-hidden="true"></div>
 <header id="top">
   <div class="wrap nav">
     <a href="#" class="logo" aria-label="Next"><img src="img/logo-next-orange.png" alt="Next" width="132" height="75"></a>
@@ -510,7 +589,7 @@ a.f-next:hover{border-color:var(--orange)}
   <div class="hero-bg" id="hero-bg" aria-hidden="true"><img src="img/hero-pdac.jpg" alt=""></div>
   <div class="wrap hero-grid">
     <div class="hero-text">
-      <div class="mono eyebrow fade-up">Missões empresariais · Feiras internacionais · Conexões globais</div>
+      <div class="eyebrow fade-up">Missões empresariais, feiras internacionais e conexões globais</div>
       <h1>
         <span class="line"><span>Do Brasil para</span></span>
         <span class="line"><span>os principais</span></span>
@@ -519,7 +598,7 @@ a.f-next:hover{border-color:var(--orange)}
       </h1>
       <p class="lead fade-up" style="animation-delay:.35s">A Next prepara e acompanha empresas, instituições e delegações em feiras e missões internacionais, com planejamento estratégico, agendas qualificadas, networking selecionado e continuidade após cada evento.</p>
       <div class="ctas fade-up" style="animation-delay:.5s">
-        <a href="#missao" class="btn btn-primary">Monte sua missão <span class="arr">→</span></a>
+        <a href="#missao" class="btn btn-primary">Monte sua missão</a>
         <a href="#missoes" class="btn btn-ghost">Conheça as missões</a>
       </div>
       <!-- próxima missão em rodízio: o conteúdo vem de missoes.js -->
@@ -537,18 +616,11 @@ a.f-next:hover{border-color:var(--orange)}
           <div class="cd when"><strong id="nm-datas">7 a 10 de março de 2027</strong><span id="nm-local">Toronto, Canadá</span></div>
         </div>
       </div>
-      <div class="hero-stats fade-up" style="animation-delay:.8s" aria-hidden="true">
-        <div><b data-stat="feiras">16</b><span>feiras</span></div>
-        <div><b data-stat="paises">6</b><span>países</span></div>
-        <div><b data-stat="setores">3</b><span>setores</span></div>
-      </div>
+      <p class="hero-stats fade-up" style="animation-delay:.8s"><b data-stat="feiras">16</b> feiras em <b data-stat="paises">6</b> países, nos setores de mineração, alimentos e ingredientes.</p>
     </div>
     <div class="globe-box">
       <canvas id="globe" aria-label="Globo mostrando a rota do Brasil até a cidade da próxima missão"></canvas>
-      <div class="gstat gs-1" data-anchor="dest"><b data-stat="feiras">0</b><span>feiras</span></div>
-      <div class="gstat gs-2" data-anchor="af"><b data-stat="paises">0</b><span>países</span></div>
-      <div class="gstat gs-3" data-anchor="br"><b data-stat="setores">0</b><span>setores</span></div>
-      <div class="mono globe-hint">↔ arraste o globo</div>
+      <div class="globe-hint">Arraste o globo</div>
     </div>
   </div>
   <div class="scroll-cue" aria-hidden="true"></div>
@@ -559,8 +631,7 @@ a.f-next:hover{border-color:var(--orange)}
   <div class="wrap">
     <div class="sec-head">
       <div>
-        <div class="mono eyebrow rv">Calendário de missões</div>
-        <h2 class="rv d1" style="margin-top:22px">Escolha seu<br>próximo <span class="accent">destino.</span></h2>
+                <h2 class="rv d1">Escolha seu<br>próximo <span class="accent">destino.</span></h2>
       </div>
       <p class="lead rv d2">Toronto é a nossa base, e o PDAC, a nossa principal missão. A partir daqui, levamos sua empresa às feiras que movimentam mineração, alimentos e ingredientes no mundo.</p>
     </div>
@@ -586,37 +657,36 @@ a.f-next:hover{border-color:var(--orange)}
   <div class="tour-sticky">
     <div class="wrap tour-head">
       <div>
-        <div class="mono eyebrow">Por dentro da missão</div>
-        <h2 style="margin-top:22px">Dias que podem<br>valer <span class="accent">um ano.</span></h2>
+                <h2>Dias que podem<br>valer <span class="accent">um ano.</span></h2>
       </div>
       <div class="tour-count"><b id="tour-n">01</b>/ <span id="tour-total">06</span></div>
     </div>
     <div class="tour-track" id="tour-track">
       <article class="tcard">
         <img src="img/tour-toronto.jpg" alt="Skyline de Toronto ao pôr do sol" loading="lazy">
-        <div class="cap"><div class="mono">01 · A chegada</div><h3>A missão começa.</h3><p>Chegamos ao destino com objetivos definidos, agenda organizada e o grupo preparado para aproveitar cada oportunidade.</p></div>
+        <div class="cap"><div class="mono">A chegada</div><h3>A missão começa.</h3><p>Chegamos ao destino com objetivos definidos, agenda organizada e o grupo preparado para aproveitar cada oportunidade.</p></div>
       </article>
       <article class="tcard">
         <img src="img/tour-palco.jpg" alt="Centro de convenções durante uma feira internacional" loading="lazy">
-        <div class="cap"><div class="mono">02 · O evento</div><h3>No centro das oportunidades.</h3><p>Feiras internacionais reúnem empresas, compradores, investidores, especialistas e tendências que movimentam diferentes mercados.</p></div>
+        <div class="cap"><div class="mono">O evento</div><h3>No centro das oportunidades.</h3><p>Feiras internacionais reúnem empresas, compradores, investidores, especialistas e tendências que movimentam diferentes mercados.</p></div>
       </article>
       <article class="tcard">
         <!-- Foto: Unsplash (licença livre, uso comercial permitido) -->
         <img src="img/tour-estandes.jpg?v=2" alt="Pavilhão de exposição lotado" loading="lazy">
-        <div class="cap"><div class="mono">03 · Os corredores</div><h3>Os lugares certos.</h3><p>Você não precisa conhecer todos os expositores. Direcionamos sua atenção para empresas e contatos alinhados aos seus objetivos.</p></div>
+        <div class="cap"><div class="mono">Os corredores</div><h3>Os lugares certos.</h3><p>Você não precisa conhecer todos os expositores. Direcionamos sua atenção para empresas e contatos alinhados aos seus objetivos.</p></div>
       </article>
       <article class="tcard">
         <!-- Foto: Unsplash (licença livre, uso comercial permitido) -->
         <img src="img/tour-reunioes.jpg?v=2" alt="Reunião de negócios" loading="lazy">
-        <div class="cap"><div class="mono">04 · As reuniões</div><h3>As conversas certas.</h3><p>Encontros preparados e organizados com empresas, instituições e profissionais que fazem sentido para o seu negócio.</p></div>
+        <div class="cap"><div class="mono">As reuniões</div><h3>As conversas certas.</h3><p>Encontros preparados e organizados com empresas, instituições e profissionais que fazem sentido para o seu negócio.</p></div>
       </article>
       <article class="tcard">
         <img src="img/tour-happyhour.jpg" alt="Evento de networking" loading="lazy">
-        <div class="cap"><div class="mono">05 · O networking</div><h3>As conexões continuam.</h3><p>Selecionamos eventos paralelos, recepções e ambientes de relacionamento onde as conversas avançam além dos estandes.</p></div>
+        <div class="cap"><div class="mono">O networking</div><h3>As conexões continuam.</h3><p>Selecionamos eventos paralelos, recepções e ambientes de relacionamento onde as conversas avançam além dos estandes.</p></div>
       </article>
       <article class="tcard">
         <img src="img/tour-noite.jpg" alt="Centro financeiro de Toronto à noite" loading="lazy">
-        <div class="cap"><div class="mono">06 · Além da feira</div><h3>A missão vai além.</h3><p>Visitas técnicas, reuniões externas e experiências no destino ampliam a visão de mercado e fortalecem os relacionamentos.</p></div>
+        <div class="cap"><div class="mono">Além da feira</div><h3>A missão vai além.</h3><p>Visitas técnicas, reuniões externas e experiências no destino ampliam a visão de mercado e fortalecem os relacionamentos.</p></div>
       </article>
     </div>
     <div class="wrap"><div class="tour-bar"><i id="tour-bar"></i></div></div>
@@ -627,8 +697,7 @@ a.f-next:hover{border-color:var(--orange)}
 <section class="sec founders" id="quem">
   <div class="wrap f-grid">
     <div>
-      <div class="mono eyebrow rv">Quem está por trás</div>
-      <p class="quote rv d1" style="margin-top:26px">“Participar de uma feira internacional sem conhecer o ambiente é entrar em uma sala de negociação <em>sem pauta</em>.”</p>
+            <p class="quote rv d1">“Participar de uma feira internacional sem conhecer o ambiente é entrar em uma sala de negociação <em>sem pauta</em>.”</p>
       <p class="f-copy rv d2">Moramos no Canadá há mais de nove anos e conhecemos de perto a dinâmica das feiras, reuniões e eventos de relacionamento. Preparamos cada missão para que sua empresa chegue com objetivos claros, contatos priorizados e próximos passos definidos.</p>
     </div>
     <div class="rv d2">
@@ -649,8 +718,8 @@ a.f-next:hover{border-color:var(--orange)}
   <div class="wrap">
     <div class="sec-head">
       <div>
-        <div class="mono eyebrow rv">Como funciona</div>
-        <h2 class="rv d1" style="margin-top:22px">Estrategistas,<br><span class="accent">não guias.</span></h2>
+        <div class="eyebrow rv">Como funciona</div>
+        <h2 class="rv d1">Estrategistas,<br><span class="accent">não guias.</span></h2>
       </div>
       <p class="lead rv d2">Estar numa feira internacional é fácil. Difícil é voltar de lá com negócio. Por isso a missão começa meses antes do evento e continua bem depois dele.</p>
     </div>
@@ -658,21 +727,21 @@ a.f-next:hover{border-color:var(--orange)}
       <div class="progress"></div>
       <div class="phase">
         <div class="phase-icon" aria-hidden="true"><svg viewBox="0 0 32 32"><rect x="5" y="6" width="22" height="22" rx="3"/><path d="M10 3v6m12-6v6M5 13h22"/><path class="detail" d="m11 21 3 3 7-7"/></svg></div>
-        <div class="num">01 — ANTES</div>
+        <div class="num">Antes da viagem</div>
         <h3>Preparar</h3>
         <p>Entendemos seu objetivo, prospectamos os contatos certos e confirmamos as reuniões. Passagem, hospedagem e documentação ficam organizadas.</p>
         <div class="tags"><span class="tag">Diagnóstico</span><span class="tag">Agenda</span><span class="tag">Logística</span></div>
       </div>
       <div class="phase">
         <div class="phase-icon" aria-hidden="true"><svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="4"/><circle cx="6" cy="6" r="3"/><circle cx="26" cy="6" r="3"/><circle cx="6" cy="26" r="3"/><circle cx="26" cy="26" r="3"/><path class="detail" d="m8 8 5 5m6 0 5-5M8 24l5-5m6 0 5 5"/></svg></div>
-        <div class="num">02 — DURANTE</div>
+        <div class="num">Durante a feira</div>
         <h3>Conectar</h3>
         <p>Dias de feira com agenda montada, leitura dos pavilhões e acesso aos eventos de relacionamento onde os negócios de verdade acontecem.</p>
         <div class="tags"><span class="tag">Reuniões</span><span class="tag">Eventos paralelos</span><span class="tag">Networking</span></div>
       </div>
       <div class="phase">
         <div class="phase-icon" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M5 5v23h23M10 22v-5m7 5V12m7 10V7"/><path class="detail" d="m9 12 8-7 6-1m-5 0h6v6"/></svg></div>
-        <div class="num">03 — DEPOIS</div>
+        <div class="num">Depois da feira</div>
         <h3>Converter</h3>
         <p>Follow-up de cada contato, próximos passos registrados e acompanhamento depois da viagem para manter as conversas vivas.</p>
         <div class="tags"><span class="tag">Follow-up</span><span class="tag">Relacionamento</span><span class="tag">Resultado</span></div>
@@ -686,8 +755,7 @@ a.f-next:hover{border-color:var(--orange)}
   <div class="wrap">
     <div class="sec-head">
       <div>
-        <div class="mono eyebrow rv">Pacotes</div>
-        <h2 class="rv d1" style="margin-top:22px">Escolha o tamanho<br>da sua <span class="accent">missão.</span></h2>
+                <h2 class="rv d1">Escolha o tamanho<br>da sua <span class="accent">missão.</span></h2>
       </div>
       <p class="lead rv d2">Valem para qualquer missão do calendário, e cada nível inclui o anterior. O investimento é sob consulta, montado a partir do seu objetivo e do tamanho do grupo.</p>
     </div>
@@ -703,7 +771,7 @@ a.f-next:hover{border-color:var(--orange)}
           <li>Curadoria de eventos paralelos</li>
         </ul>
         <div class="price">Investimento sob consulta</div>
-        <button class="btn btn-ghost" data-pkg="Experiência Essencial">Quero este <span class="arr">→</span></button>
+        <button class="btn btn-ghost" data-pkg="Experiência Essencial">Quero este</button>
       </article>
       <article class="pk featured rv d1">
         <div class="lvl"><i class="on"></i><i class="on"></i><i></i></div>
@@ -717,7 +785,7 @@ a.f-next:hover{border-color:var(--orange)}
           <li>Acompanhamento diário</li>
         </ul>
         <div class="price">Investimento sob consulta</div>
-        <button class="btn btn-primary" data-pkg="Agenda de Negócios">Quero este <span class="arr">→</span></button>
+        <button class="btn btn-primary" data-pkg="Agenda de Negócios">Quero este</button>
       </article>
       <article class="pk rv d2">
         <div class="lvl"><i class="on"></i><i class="on"></i><i class="on"></i></div>
@@ -731,13 +799,13 @@ a.f-next:hover{border-color:var(--orange)}
           <li>Evento privado e continuidade pós-feira</li>
         </ul>
         <div class="price">Investimento sob consulta</div>
-        <button class="btn btn-ghost" data-pkg="Missão Executiva">Quero este <span class="arr">→</span></button>
+        <button class="btn btn-ghost" data-pkg="Missão Executiva">Quero este</button>
       </article>
     </div>
     <div class="pk-dots" aria-hidden="true"><i class="on"></i><i></i><i></i></div>
     <div class="pk-extra rv">
       <div><strong>Agenda pós-feira.</strong> A feira termina, o trabalho continua: reuniões depois do evento e acompanhamento no destino.</div>
-      <a href="#missao" class="mono" style="color:var(--orange2);white-space:nowrap">Saiba mais →</a>
+      <a href="#missao" class="mono" style="color:var(--orange2);white-space:nowrap">Saiba mais</a>
     </div>
   </div>
 </section>
@@ -747,8 +815,7 @@ a.f-next:hover{border-color:var(--orange)}
   <div class="wrap">
     <div class="sec-head">
       <div>
-        <div class="mono eyebrow rv">Monte sua missão</div>
-        <h2 class="rv d1" style="margin-top:22px">Sua missão em<br><span class="accent">30 segundos.</span></h2>
+                <h2 class="rv d1">Sua missão em<br><span class="accent">30 segundos.</span></h2>
       </div>
       <p class="lead rv d2">Escolha as opções e sua mensagem fica pronta<span class="desk-only">, tomando forma no celular ao lado</span>. Um clique e ela chega direto no nosso WhatsApp.</p>
     </div>
@@ -842,8 +909,7 @@ a.f-next:hover{border-color:var(--orange)}
 <section class="sec" id="faq">
   <div class="wrap faq-grid">
     <div>
-      <div class="mono eyebrow rv">Dúvidas</div>
-      <h2 class="rv d1" style="margin-top:22px">Perguntas<br>rápidas.</h2>
+            <h2 class="rv d1">Perguntas<br>rápidas.</h2>
     </div>
     <div class="rv d1">
       <details>
@@ -870,10 +936,10 @@ a.f-next:hover{border-color:var(--orange)}
 <section class="final">
   <div class="final-bg" aria-hidden="true"><img src="img/final-toronto.jpg" alt="" loading="lazy"></div>
   <div class="wrap" style="position:relative;z-index:2">
-    <div class="mono eyebrow rv">Missões internacionais · Novos mercados · Conexões estratégicas</div>
+    <div class="eyebrow rv">Missões internacionais, novos mercados e conexões estratégicas</div>
     <h2 class="rv d1">O próximo passo da sua empresa <span class="accent">começa aqui.</span></h2>
     <div class="ctas rv d2">
-      <a href="#missao" class="btn btn-primary">Monte sua missão <span class="arr">→</span></a>
+      <a href="#missao" class="btn btn-primary">Monte sua missão</a>
       <a class="btn btn-ghost js-wa" target="_blank" rel="noopener"><svg><use href="#wa"/></svg>Fale com a Next</a>
     </div>
   </div>
@@ -971,7 +1037,7 @@ document.querySelectorAll('[data-stat]').forEach(b => {
 const nomeAno = m => `${m.nome} ${M.inicio(m).getFullYear()}`;
 
 // ===== Header + FAB =====
-const header = document.getElementById('top'), fab = document.getElementById('fab'), heroBg = document.getElementById('hero-bg'), sprog = document.getElementById('sprog');
+const header = document.getElementById('top'), fab = document.getElementById('fab'), heroBg = document.getElementById('hero-bg');
 // onde a página já tem um botão de WhatsApp à vista, o flutuante sai para não cobrir nada
 const fabZones = [...document.querySelectorAll('#missao, .final, footer')];
 const onScroll = () => {
@@ -979,7 +1045,6 @@ const onScroll = () => {
   const inZone = fabZones.some(z => { const r = z.getBoundingClientRect(); return r.top < innerHeight * .8 && r.bottom > innerHeight * .2; });
   fab.classList.toggle('show', scrollY > innerHeight * .7 && !inZone);
   if (!reduceMotion && scrollY < innerHeight * 1.2) heroBg.style.transform = `translate3d(0,${scrollY * .3}px,0)`;
-  sprog.style.transform = `scaleX(${scrollY / Math.max(1, document.documentElement.scrollHeight - innerHeight)})`;
 };
 addEventListener('scroll', onScroll, {passive:true}); onScroll();
 
@@ -1003,14 +1068,26 @@ if (proxima){
   document.getElementById('fn-nome').textContent = nomeAno(proxima);
   document.getElementById('f-quando').textContent = `${M.datas(proxima, {ano:false})} · ${M.txt(proxima, 'cidade')}`;
 }
+// cada dígito numa placa, como no painel de partidas; só a placa que muda vira
+function placas(id, txt){
+  const el = document.getElementById(id);
+  if (el.dataset.v === txt) return;
+  if (!el.children.length || el.children.length !== txt.length) el.replaceChildren(...[...txt].map(() => document.createElement('i')));
+  [...txt].forEach((c, i) => {
+    const t = el.children[i]; if (t.textContent === c) return;
+    t.textContent = c;
+    if (el.dataset.v && !reduceMotion){ t.className = t.className === 'fa' ? 'fb' : 'fa'; }
+  });
+  el.dataset.v = txt; el.setAttribute('aria-label', txt);
+}
 function tickCountdown(){
   if (!heroMission) return;
   let s = Math.max(0, Math.floor((largada(heroMission) - Date.now()) / 1000));
   const d = Math.floor(s / 86400); s %= 86400;
-  document.getElementById('cd-d').textContent = pad(d, 3);
-  document.getElementById('cd-h').textContent = pad(Math.floor(s / 3600));
-  document.getElementById('cd-m').textContent = pad(Math.floor(s % 3600 / 60));
-  document.getElementById('cd-s').textContent = pad(s % 60);
+  placas('cd-d', pad(d, 3));
+  placas('cd-h', pad(Math.floor(s / 3600)));
+  placas('cd-m', pad(Math.floor(s % 3600 / 60)));
+  placas('cd-s', pad(s % 60));
   if (proxima) document.getElementById('f-days').textContent = Math.max(0, Math.ceil((largada(proxima) - Date.now()) / 864e5));
 }
 tickCountdown(); setInterval(tickCountdown, 1000);
@@ -1343,11 +1420,11 @@ const globe = (function(){
     ctx.clearRect(0, 0, W, H);
     // atmosphere
     let g = ctx.createRadialGradient(cx, cy, R*.9, cx, cy, R*1.32);
-    g.addColorStop(0, 'rgba(234,104,13,.22)'); g.addColorStop(1, 'rgba(234,104,13,0)');
+    g.addColorStop(0, 'rgba(234,104,13,.08)'); g.addColorStop(1, 'rgba(234,104,13,0)');
     ctx.fillStyle = g; ctx.beginPath(); ctx.arc(cx, cy, R*1.32, 0, 7); ctx.fill();
     // sphere body
     g = ctx.createRadialGradient(cx - R*.35, cy - R*.4, R*.1, cx, cy, R);
-    g.addColorStop(0, '#232326'); g.addColorStop(1, '#0F0F10');
+    g.addColorStop(0, '#1A2342'); g.addColorStop(1, '#0A0E1C');
     ctx.fillStyle = g; ctx.beginPath(); ctx.arc(cx, cy, R, 0, 7); ctx.fill();
     ctx.strokeStyle = 'rgba(244,138,59,.25)'; ctx.lineWidth = 1; ctx.stroke();
 
