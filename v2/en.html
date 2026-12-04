@@ -1285,7 +1285,7 @@ render();
 })();
 
 // ===== Globe =====
-// mostra a rota Brasil → cidade da missão em destaque; globe.goTo(missao) gira até o novo destino
+// mostra a rota Brasil → cidade da missão; o topo chama globe.goTo uma vez, com a primeira missão
 const globe = (function(){
   const cvs = document.getElementById('globe'), ctx = cvs.getContext('2d');
   const rad = Math.PI / 180;
@@ -1560,7 +1560,8 @@ const globe = (function(){
     dots.forEach((d, k) => { d.classList.remove('on'); d.classList.toggle('done', k < i); });
     void dotsBox.offsetWidth;   // reinicia a barrinha da bolinha atual
     if (!pausado) dots[i].classList.add('on'); else dots[i].classList.add('done');
-    globe.goTo(m);
+    // o globo mostra só a primeira missão (PDAC); trocar a missão aqui muda apenas o texto
+    if (!box.dataset.ready) globe.goTo(m);
     if (reduceMotion || !box.dataset.ready){ preencher(m); box.dataset.ready = 1; return; }
     box.classList.add('swap');
     setTimeout(() => { preencher(m); box.classList.remove('swap'); }, 350);
