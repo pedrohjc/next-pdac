@@ -424,9 +424,28 @@ h2{font-size:clamp(34px,4.4vw,60px)}
 .countdown{flex-wrap:nowrap;gap:16px}
 .cd{min-width:0;padding:0;border:0;border-radius:0;background:none}
 .cd b{position:relative;display:flex;gap:2px;font-size:0}
-.cd b i{display:grid;place-items:center;width:34px;height:46px;border-radius:3px;background:linear-gradient(180deg,#1A2140 50%,#151B35 50%);font-style:normal;font-family:var(--mono);font-size:28px;font-weight:500;color:var(--text);box-shadow:inset 0 -1px rgba(0,0,0,.5);position:relative}
-.cd b i.fa{animation:flipA .16s linear}.cd b i.fb{animation:flipB .16s linear}
-.cd b i::after{content:"";position:absolute;left:0;right:0;top:50%;height:1px;background:rgba(0,0,0,.6)}
+/* placa de virar (split-flap): duas metades fixas e duas palhetas.
+   Na troca, a metade de cima do número antigo cai pela dobradiça do meio e vira a metade de baixo do número novo. */
+.cd b i{--h:46px;display:block;width:34px;height:var(--h);border-radius:3px;font-style:normal;font-family:var(--mono);font-size:28px;font-weight:500;color:var(--text);box-shadow:inset 0 -1px rgba(0,0,0,.5);position:relative;perspective:160px}
+.cd b i::after{content:"";position:absolute;z-index:4;left:0;right:0;top:50%;height:1px;margin-top:-.5px;background:rgba(0,0,0,.6)}
+.cd .m{position:absolute;left:0;right:0;height:50%;overflow:hidden;backface-visibility:hidden}
+.cd .m em{display:block;height:var(--h);line-height:var(--h);text-align:center;font-style:normal}
+.cd .m.c{top:0;border-radius:3px 3px 0 0;background:#1A2140}
+.cd .m.d{bottom:0;border-radius:0 0 3px 3px;background:#151B35}
+.cd .m.d em{margin-top:calc(var(--h) / -2)}
+.cd .m.pc{z-index:3;transform-origin:50% 100%;visibility:hidden}
+.cd .m.pd{z-index:3;transform-origin:50% 0;visibility:hidden}
+.cd i.fa .pc{animation:caiA .2s cubic-bezier(.55,0,.9,.4) both}
+.cd i.fb .pc{animation:caiB .2s cubic-bezier(.55,0,.9,.4) both}
+.cd i.fa .pd{animation:pousaA .22s .2s cubic-bezier(.1,.6,.3,1) both}
+.cd i.fb .pd{animation:pousaB .22s .2s cubic-bezier(.1,.6,.3,1) both}
+/* a metade de baixo escurece enquanto a palheta passa por cima */
+.cd i.fa .d:not(.pd),.cd i.fb .d:not(.pd){animation:sombra .42s linear}
+@keyframes caiA{from{visibility:visible;transform:rotateX(0)}to{visibility:visible;transform:rotateX(-90deg);filter:brightness(.6)}}
+@keyframes caiB{from{visibility:visible;transform:rotateX(0)}to{visibility:visible;transform:rotateX(-90deg);filter:brightness(.6)}}
+@keyframes pousaA{from{visibility:visible;transform:rotateX(90deg);filter:brightness(1.5)}to{visibility:visible;transform:rotateX(0)}}
+@keyframes pousaB{from{visibility:visible;transform:rotateX(90deg);filter:brightness(1.5)}to{visibility:visible;transform:rotateX(0)}}
+@keyframes sombra{0%,100%{filter:none}45%{filter:brightness(.55)}}
 .cd small{font-family:var(--sans);font-size:13px;letter-spacing:0;text-transform:none;color:var(--dim);margin-top:7px}
 /* as placas têm tamanho fixo; quem se ajusta é o texto da data e do local */
 .cd:not(.when),.cd b i{flex:none}
@@ -507,7 +526,7 @@ summary .pm{border-radius:6px}
   .hero .ctas .btn{flex:1;justify-content:center}
   .cd{min-width:0;padding:0}
   .cd b{font-size:0}
-  .cd b i{width:26px;height:36px;font-size:21px}
+  .cd b i{--h:36px;width:26px;font-size:21px}
   .countdown{flex-wrap:wrap;gap:12px}
   .cd.when{padding-left:0;margin-top:6px}
   .cd.when{flex-basis:100%}
@@ -1077,14 +1096,27 @@ if (proxima){
   document.getElementById('f-quando').textContent = `${M.datas(proxima, {ano:false})} · ${M.txt(proxima, 'cidade')}`;
 }
 // cada dígito numa placa, como no painel de partidas; só a placa que muda vira
+// cada placa: c/d = metades de cima e de baixo; pc/pd = palhetas que giram na troca
+function novaPlaca(){
+  const i = document.createElement('i'); i.setAttribute('aria-hidden', 'true');
+  i.innerHTML = '<span class="m c"><em></em></span><span class="m d"><em></em></span><span class="m c pc"><em></em></span><span class="m d pd"><em></em></span>';
+  const [c, d, pc, pd] = [...i.querySelectorAll('em')];
+  i._m = {c, d, pc, pd, v: ''};
+  return i;
+}
 function placas(id, txt){
   const el = document.getElementById(id);
   if (el.dataset.v === txt) return;
-  if (!el.children.length || el.children.length !== txt.length) el.replaceChildren(...[...txt].map(() => document.createElement('i')));
-  [...txt].forEach((c, i) => {
-    const t = el.children[i]; if (t.textContent === c) return;
-    t.textContent = c;
-    if (el.dataset.v && !reduceMotion){ t.className = t.className === 'fa' ? 'fb' : 'fa'; }
+  const anima = !!el.dataset.v && !reduceMotion;
+  if (el.children.length !== txt.length) el.replaceChildren(...[...txt].map(novaPlaca));
+  [...txt].forEach((ch, k) => {
+    const t = el.children[k], m = t._m; if (m.v === ch) return;
+    const velho = m.v || ch; m.v = ch;
+    if (!anima || velho === ch){ m.c.textContent = m.d.textContent = m.pc.textContent = m.pd.textContent = ch; return; }
+    // atrás: em cima já o número novo, embaixo ainda o antigo; a palheta de cima (antigo) cai e a de baixo (novo) pousa
+    m.c.textContent = ch; m.d.textContent = velho; m.pc.textContent = velho; m.pd.textContent = ch;
+    t.className = t.className === 'fa' ? 'fb' : 'fa';
+    clearTimeout(t._fim); t._fim = setTimeout(() => { if (m.v === ch) m.d.textContent = ch; }, 430);
   });
   el.dataset.v = txt; el.setAttribute('aria-label', txt);
 }
