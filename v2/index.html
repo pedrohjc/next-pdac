@@ -697,6 +697,33 @@ summary .pm{border-radius:6px}
 .lang a.on{background:var(--text);color:var(--bg);box-shadow:inset 0 -2px var(--blue)}
 .lang,.lang a{border-radius:6px}
 @media (prefers-reduced-motion:reduce){.nav-panel,.nav-dd.open .nav-panel,.nav-dd-btn svg{transition:none}}
+/* menu do celular: botão de três linhas que abre um painel de vidro com os mesmos itens */
+.nav-mob-btn{display:none;width:44px;height:44px;border-radius:8px;border:1px solid var(--line2);place-content:center;gap:5px}
+.nav-mob-btn i{display:block;width:18px;height:2px;border-radius:1px;background:var(--text);transition:transform .25s,opacity .2s}
+.nav-mob-btn[aria-expanded="true"] i:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.nav-mob-btn[aria-expanded="true"] i:nth-child(2){opacity:0}
+.nav-mob-btn[aria-expanded="true"] i:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+.nav-mob{display:none}
+@media (max-width:1020px){
+  .nav-mob-btn{display:grid}
+  .nav-mob{position:absolute;top:calc(100% + 8px);left:12px;right:12px;padding:10px;border-radius:22px;isolation:isolate;
+    display:grid;opacity:0;visibility:hidden;transform:translateY(-6px);transition:opacity .2s,transform .2s,visibility 0s .2s;
+    background:linear-gradient(140deg,rgba(255,255,255,.16),rgba(255,255,255,.035) 42%,rgba(255,255,255,.02) 60%,rgba(140,160,255,.08)),rgba(12,16,34,.5);
+    -webkit-backdrop-filter:blur(16px) saturate(1.9) brightness(1.08);backdrop-filter:blur(16px) saturate(1.9) brightness(1.08);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.5),inset 0 -1px 0 rgba(255,255,255,.12),inset 0 22px 44px -26px rgba(255,255,255,.28),inset 0 -30px 50px -40px rgba(140,160,255,.35),0 30px 70px -20px rgba(0,0,0,.75)}
+  .nav-mob.lente{backdrop-filter:url(#navm-lente) blur(9px) saturate(1.9) brightness(1.08)}
+  .nav-mob::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;pointer-events:none;padding:1.5px;
+    background:linear-gradient(135deg,rgba(255,255,255,.85),rgba(255,255,255,.14) 22%,rgba(255,255,255,0) 45%,rgba(255,255,255,.06) 70%,rgba(255,255,255,.55));
+    -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
+  .nav-mob.open{opacity:1;visibility:visible;transform:none;transition:opacity .2s,transform .2s}
+  .nav-mob a{display:block;padding:13px 14px;border-radius:14px;font-size:17px}
+  .nav-mob a:active,.nav-mob a:focus-visible{background:rgba(255,255,255,.09)}
+  .nav-mob a.sub{padding:10px 14px 10px 28px;font-size:16px}
+  .nav-mob a.sub b{font-weight:500;color:rgba(233,237,245,.85)}
+  .nav-mob b{font-weight:600;color:var(--text)}
+  .nav-mob-grupo{padding:12px 14px 2px;color:rgba(233,237,245,.55);font-size:13px}
+}
+@media (prefers-reduced-motion:reduce){.nav-mob,.nav-mob.open,.nav-mob-btn i{transition:none}}
 </style>
 </head>
 <body>
@@ -726,8 +753,19 @@ summary .pm{border-radius:6px}
     <div class="nav-r">
       <div class="lang mono" aria-label="Idioma"><a href="index.html" class="on" hreflang="pt-BR">PT</a><a href="en.html" hreflang="en">EN</a></div>
       <a href="#missao" class="btn btn-primary"><svg><use href="#wa"/></svg><span>Monte sua missão</span></a>
+      <button type="button" class="nav-mob-btn" id="nav-mob-btn" aria-expanded="false" aria-controls="nav-mob" aria-label="Abrir menu"><i></i><i></i><i></i></button>
     </div>
   </div>
+  <nav class="nav-mob" id="nav-mob" aria-label="Menu">
+    <a href="#missoes"><b>Missões</b></a>
+    <p class="nav-mob-grupo">A Next</p>
+    <a href="#tour" class="sub"><b>A experiência</b></a>
+    <a href="#quem" class="sub"><b>Quem somos</b></a>
+    <a href="#como" class="sub"><b>Como funciona</b></a>
+    <a href="#faq" class="sub"><b>Dúvidas</b></a>
+    <a href="#pacotes"><b>Pacotes</b></a>
+    <a href="#consultoria"><b>Consultoria</b></a>
+  </nav>
 </header>
 
 <main>
@@ -809,6 +847,10 @@ summary .pm{border-radius:6px}
     <filter id="nav-lente" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
       <feImage id="nav-mapa" x="0" y="0" width="1" height="1" preserveAspectRatio="none" result="mapa"/>
       <feDisplacementMap in="SourceGraphic" in2="mapa" scale="0" xChannelSelector="R" yChannelSelector="G" id="nav-desloc"/>
+    </filter>
+    <filter id="navm-lente" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+      <feImage id="navm-mapa" x="0" y="0" width="1" height="1" preserveAspectRatio="none" result="mapa"/>
+      <feDisplacementMap in="SourceGraphic" in2="mapa" scale="0" xChannelSelector="R" yChannelSelector="G" id="navm-desloc"/>
     </filter>
   </svg>
   <dialog class="ev" id="ev" aria-labelledby="ev-nome">
@@ -1190,6 +1232,7 @@ const TXT = {
   missaoLinha: m => `Tenho interesse na missão *${m}*.`,
   missaoIndefinida: 'Quero conhecer as próximas missões da Next.',
   missaoNaoSei: 'Ainda não sei',
+  abrirMenu: 'Abrir menu', fecharMenu: 'Fechar menu',
   pacoteLinha: p => `Pacote de interesse: *${p}*.`, erroNome: 'Escreva seu nome para continuar.',
   pronto: 'Pronto para enviar ✓', de: 'de', pagina: 'Página',
   dias: (n, aprox) => (aprox ? 'Cerca de ' : '') + (n === 1 ? '1 dia' : `${n} dias`), emAndamento: 'Acontecendo agora'
@@ -1808,6 +1851,24 @@ function aplicarLente(id, w, h, raio, aro, forca){
   document.addEventListener('click', e => { if (!dd.contains(e.target)) fecha(); });
   dd.addEventListener('keydown', e => { if (e.key === 'Escape' && dd.classList.contains('open')){ fecha(); btn.focus(); } });
   dd.addEventListener('focusout', e => { if (!dd.contains(e.relatedTarget)) fecha(); });
+})();
+
+// ===== Menu do celular =====
+(() => {
+  const btn = document.getElementById('nav-mob-btn'), painel = document.getElementById('nav-mob');
+  let lenteTam = '';
+  function abrir(){
+    painel.classList.add('open'); btn.setAttribute('aria-expanded', 'true'); btn.setAttribute('aria-label', TXT.fecharMenu);
+    const w = Math.round(painel.offsetWidth), h = Math.round(painel.offsetHeight);
+    if (temLente && w && lenteTam !== w + 'x' + h){ lenteTam = w + 'x' + h; aplicarLente('navm', w, h, 22, 22, 30); painel.classList.add('lente'); }
+  }
+  function fecha(){ painel.classList.remove('open'); btn.setAttribute('aria-expanded', 'false'); btn.setAttribute('aria-label', TXT.abrirMenu); }
+  btn.addEventListener('click', e => { e.stopPropagation(); painel.classList.contains('open') ? fecha() : abrir(); });
+  painel.addEventListener('click', e => { if (e.target.closest('a')) fecha(); });
+  document.addEventListener('click', e => { if (!painel.contains(e.target)) fecha(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && painel.classList.contains('open')){ fecha(); btn.focus(); } });
+  // virou tela larga com o menu aberto: fecha, porque os links voltam para a barra
+  matchMedia('(min-width:1021px)').addEventListener('change', e => { if (e.matches) fecha(); });
 })();
 
 // ===== Painel de partidas =====
