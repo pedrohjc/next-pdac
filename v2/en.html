@@ -62,25 +62,20 @@ h2{font-size:clamp(38px,5.2vw,72px)}
 .f-brand .logo img{width:132px}
 .f-mark{background:none;margin:20px 0 0;padding:0 16px}
 .f-mark img{width:min(70vw,720px);height:auto;opacity:.065;filter:grayscale(1)}
-.lang a.on{box-shadow:inset 0 -2px var(--blue)}
 a:focus-visible,button:focus-visible{outline:2px solid var(--orange2);outline-offset:5px}
 
 /* header */
 header{position:fixed;top:0;left:0;right:0;z-index:50;transition:background .3s,border-color .3s,backdrop-filter .3s;border-bottom:1px solid transparent}
-header.scrolled{background:rgba(10,14,27,.72);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-color:var(--line)}
+header::before{content:"";position:absolute;inset:0;z-index:-1;transition:background .3s}
+header.scrolled{border-color:var(--line)}
+header.scrolled::before{background:rgba(10,14,27,.72);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
 .nav{display:flex;align-items:center;justify-content:space-between;height:76px}
-.nav ul{display:flex;gap:28px;list-style:none;font-size:15px;color:var(--muted)}
+.nav ul{display:flex;align-items:center;gap:34px;list-style:none;font-size:15px;color:var(--muted)}
 .nav ul a:hover{color:var(--text)}
 .nav ul a{white-space:nowrap}
 /* com 7 itens no menu: em telas médias ele fica mais compacto e o botão vira só o ícone */
-@media (max-width:1240px){.nav ul{gap:20px;font-size:14px}}
-@media (max-width:1140px){.nav .btn span{display:none}.nav .nav-r .btn{width:44px;padding:0;justify-content:center}}
 .nav .btn{height:44px;padding:0 20px;font-size:14px}
 .nav-r{display:flex;align-items:center;gap:12px}
-.lang{display:inline-flex;padding:3px;border:1px solid var(--line2);border-radius:999px;font-size:11.5px;letter-spacing:.08em}
-.lang a{padding:7px 11px;border-radius:999px;color:var(--muted);transition:color .2s,background .2s}
-.lang a:hover{color:var(--text)}
-.lang a.on{background:var(--text);color:var(--bg)}
 
 /* hero */
 .hero{position:relative;min-height:100vh;min-height:100svh;display:flex;align-items:center;overflow:hidden;padding:110px 0 60px}
@@ -471,7 +466,6 @@ h2{font-size:clamp(34px,4.4vw,60px)}
 .btn-primary:hover{background:#F27A22}
 .btn:hover,.btn-ghost:hover,.btn-wa:hover{transform:none}
 .btn-wa{box-shadow:none}
-.lang,.lang a{border-radius:6px}
 /* sem entradas em cada seção: o momento animado é o topo e o painel */
 .rv{opacity:1;transform:none;transition:none}
 .phases .progress{display:none}
@@ -672,6 +666,34 @@ summary .pm{border-radius:6px}
   .pk .for{font-size:14.5px}
   .pk ul{margin:14px 0 16px;gap:8px;font-size:14px;line-height:1.4}
 }
+/* menu: "A Next" abre um painel de vidro líquido (mouse, clique ou teclado) */
+.nav-dd{position:relative}
+.nav-dd-btn{display:inline-flex;align-items:center;gap:6px;font:inherit;color:inherit;transition:color .2s}
+.nav-dd-btn svg{width:12px;height:12px;transition:transform .25s}
+.nav-dd-btn:hover,.nav-dd.open .nav-dd-btn{color:var(--text)}
+.nav-dd.open .nav-dd-btn svg{transform:rotate(180deg)}
+.nav-panel{position:absolute;top:calc(100% + 18px);left:50%;width:330px;padding:8px;border-radius:22px;isolation:isolate;
+  display:grid;gap:2px;opacity:0;visibility:hidden;transform:translate(-50%,-6px);transition:opacity .2s,transform .2s,visibility 0s .2s;
+  background:linear-gradient(140deg,rgba(255,255,255,.16),rgba(255,255,255,.035) 42%,rgba(255,255,255,.02) 60%,rgba(140,160,255,.08)),rgba(12,16,34,.42);
+  -webkit-backdrop-filter:blur(16px) saturate(1.9) brightness(1.08);backdrop-filter:blur(16px) saturate(1.9) brightness(1.08);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.5),inset 0 -1px 0 rgba(255,255,255,.12),inset 0 22px 44px -26px rgba(255,255,255,.28),inset 0 -30px 50px -40px rgba(140,160,255,.35),0 30px 70px -20px rgba(0,0,0,.75)}
+.nav-panel.lente{backdrop-filter:url(#nav-lente) blur(9px) saturate(1.9) brightness(1.08)}
+/* borda de luz, como no cartão da feira */
+.nav-panel::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;pointer-events:none;padding:1.5px;
+  background:linear-gradient(135deg,rgba(255,255,255,.85),rgba(255,255,255,.14) 22%,rgba(255,255,255,0) 45%,rgba(255,255,255,.06) 70%,rgba(255,255,255,.55));
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
+/* ponte invisível entre o botão e o painel, para o mouse não "cair" no caminho */
+.nav-panel::after{content:"";position:absolute;left:0;right:0;bottom:100%;height:20px}
+.nav-dd.open .nav-panel{opacity:1;visibility:visible;transform:translate(-50%,0);transition:opacity .2s,transform .2s}
+.nav-panel a{display:block;padding:11px 14px;border-radius:14px;transition:background .2s}
+.nav-panel a:hover,.nav-panel a:focus-visible{background:rgba(255,255,255,.09)}
+.nav-panel a:focus-visible{outline-offset:-2px}
+.nav-panel b{display:block;color:var(--text);font-weight:600;font-size:15px}
+.nav-panel span{display:block;margin-top:2px;color:rgba(233,237,245,.66);font-size:13.5px;line-height:1.4;white-space:normal}
+/* idioma: um link discreto para a outra versão */
+.lang-link{padding:8px 6px;font-family:var(--mono);font-size:12.5px;letter-spacing:.08em;color:var(--muted);transition:color .2s}
+.lang-link:hover{color:var(--text)}
+@media (prefers-reduced-motion:reduce){.nav-panel,.nav-dd.open .nav-panel,.nav-dd-btn svg{transition:none}}
 </style>
 </head>
 <body>
@@ -686,15 +708,20 @@ summary .pm{border-radius:6px}
     <a href="#" class="logo" aria-label="Next"><img src="img/logo-next-orange.png" alt="Next" width="132" height="75"></a>
     <ul>
       <li><a href="#missoes">Missions</a></li>
-      <li><a href="#tour">The experience</a></li>
-      <li><a href="#quem">About us</a></li>
-      <li><a href="#como">How it works</a></li>
+      <li class="nav-dd" id="nav-dd">
+        <button type="button" class="nav-dd-btn" id="nav-dd-btn" aria-expanded="false" aria-controls="nav-panel">About Next<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <div class="nav-panel" id="nav-panel">
+          <a href="#tour"><b>The experience</b><span>What your days at the show look like with Next</span></a>
+          <a href="#quem"><b>About us</b><span>The founders and Next’s story</span></a>
+          <a href="#como"><b>How it works</b><span>From pre-trip preparation to post-show follow-up</span></a>
+          <a href="#faq"><b>FAQ</b><span>Quick answers before you get in touch</span></a>
+        </div>
+      </li>
       <li><a href="#pacotes">Packages</a></li>
       <li><a href="#consultoria">Consulting</a></li>
-      <li><a href="#faq">FAQ</a></li>
     </ul>
     <div class="nav-r">
-      <div class="lang mono" aria-label="Language"><a href="index.html" hreflang="pt-BR">PT</a><a href="en.html" class="on" hreflang="en">EN</a></div>
+      <a class="lang-link" href="index.html" hreflang="pt-BR" lang="pt-BR" aria-label="Versão em português">PT</a>
       <a href="#missao" class="btn btn-primary"><svg><use href="#wa"/></svg><span>Plan your mission</span></a>
     </div>
   </div>
@@ -773,6 +800,12 @@ summary .pm{border-radius:6px}
     <filter id="ev-lente" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
       <feImage id="ev-mapa" x="0" y="0" width="1" height="1" preserveAspectRatio="none" result="mapa"/>
       <feDisplacementMap in="SourceGraphic" in2="mapa" scale="0" xChannelSelector="R" yChannelSelector="G" id="ev-desloc"/>
+    </filter>
+  </svg>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <filter id="nav-lente" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+      <feImage id="nav-mapa" x="0" y="0" width="1" height="1" preserveAspectRatio="none" result="mapa"/>
+      <feDisplacementMap in="SourceGraphic" in2="mapa" scale="0" xChannelSelector="R" yChannelSelector="G" id="nav-desloc"/>
     </filter>
   </svg>
   <dialog class="ev" id="ev" aria-labelledby="ev-nome">
@@ -1724,6 +1757,56 @@ const globe = (function(){
   mostrar(0); agendar();
 })();
 
+// ===== Lente de vidro líquido (cartão da feira e painel do menu) =====
+// só no Chrome/Edge, que aceitam filtro SVG no backdrop-filter; nos outros fica o vidro desfocado
+const temLente = !!(navigator.userAgentData && navigator.userAgentData.brands.some(b => /Chromium/.test(b.brand)));
+// desenha o mapa de deslocamento do tamanho do elemento e liga no filtro #<id>-lente
+function aplicarLente(id, w, h, raio, aro, forca){
+  // cada pixel guarda para onde "puxar" o fundo: R = horizontal, G = vertical (128 = parado).
+  // Só a faixa da borda (aro) se mexe, mais forte quanto mais perto da beirada.
+  const cv = document.createElement('canvas'); cv.width = w; cv.height = h;
+  const ctx = cv.getContext('2d'), img = ctx.createImageData(w, h), px = img.data;
+  const cx = w / 2, cy = h / 2, ax = cx - raio, ay = cy - raio;
+  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++){
+    const dx = x + .5 - cx, dy = y + .5 - cy, qx = Math.abs(dx) - ax, qy = Math.abs(dy) - ay;
+    let nx, ny, d;
+    if (qx > 0 && qy > 0){ const l = Math.hypot(qx, qy) || 1; d = raio - l; nx = qx / l; ny = qy / l; }
+    else if (qx > qy){ d = raio - qx; nx = 1; ny = 0; }
+    else { d = raio - qy; nx = 0; ny = 1; }
+    const t = d < aro ? Math.max(0, 1 - d / aro) : 0, f = t * t * 127;
+    const i = (y * w + x) * 4;
+    px[i] = 128 + Math.sign(dx) * nx * f; px[i + 1] = 128 + Math.sign(dy) * ny * f; px[i + 2] = 128; px[i + 3] = 255;
+  }
+  ctx.putImageData(img, 0, 0);
+  const mapa = document.getElementById(id + '-mapa');
+  mapa.setAttribute('width', w); mapa.setAttribute('height', h);
+  mapa.setAttribute('href', cv.toDataURL());
+  document.getElementById(id + '-desloc').setAttribute('scale', forca);
+}
+
+// ===== Menu: "A Next" =====
+(() => {
+  const dd = document.getElementById('nav-dd'), btn = document.getElementById('nav-dd-btn'), painel = document.getElementById('nav-panel');
+  const comMouse = matchMedia('(hover:hover) and (pointer:fine)');
+  let lenteFeita = false, fechar;
+  function abrir(){
+    clearTimeout(fechar);
+    dd.classList.add('open'); btn.setAttribute('aria-expanded', 'true');
+    if (temLente && !lenteFeita){
+      aplicarLente('nav', Math.round(painel.offsetWidth), Math.round(painel.offsetHeight), 22, 22, 30);
+      painel.classList.add('lente'); lenteFeita = true;
+    }
+  }
+  function fecha(){ clearTimeout(fechar); dd.classList.remove('open'); btn.setAttribute('aria-expanded', 'false'); }
+  btn.addEventListener('click', () => dd.classList.contains('open') ? fecha() : abrir());
+  dd.addEventListener('mouseenter', () => { if (comMouse.matches) abrir(); });
+  dd.addEventListener('mouseleave', () => { if (comMouse.matches) fechar = setTimeout(fecha, 180); });
+  painel.addEventListener('click', e => { if (e.target.closest('a')) fecha(); });
+  document.addEventListener('click', e => { if (!dd.contains(e.target)) fecha(); });
+  dd.addEventListener('keydown', e => { if (e.key === 'Escape' && dd.classList.contains('open')){ fecha(); btn.focus(); } });
+  dd.addEventListener('focusout', e => { if (!dd.contains(e.relatedTarget)) fecha(); });
+})();
+
 // ===== Painel de partidas =====
 (function(){
   const rowsBox = document.getElementById('board-rows'), pageBox = document.getElementById('board-page');
@@ -1761,8 +1844,6 @@ const globe = (function(){
     ev.showModal();
     lente();
   }
-  // borda de lente: só no Chrome/Edge, que aceitam filtro SVG no backdrop-filter; nos outros fica o vidro desfocado
-  const temLente = !!(navigator.userAgentData && navigator.userAgentData.brands.some(b => /Chromium/.test(b.brand)));
   let lenteTam = '';
   function lente(){
     if (!temLente) return;
@@ -1771,27 +1852,8 @@ const globe = (function(){
     ev.classList.add('lente');
     if (lenteTam === w + 'x' + h) return;
     lenteTam = w + 'x' + h;
-    // cada pixel guarda para onde "puxar" o fundo: R = horizontal, G = vertical (128 = parado).
-    // Só a faixa da borda (aro) se mexe, mais forte quanto mais perto da beirada.
-    const raio = parseFloat(getComputedStyle(ev).borderTopLeftRadius) || 30, aro = 34;
-    const cv = document.createElement('canvas'); cv.width = w; cv.height = h;
-    const ctx = cv.getContext('2d'), img = ctx.createImageData(w, h), px = img.data;
-    const cx = w / 2, cy = h / 2, ax = cx - raio, ay = cy - raio;
-    for (let y = 0; y < h; y++) for (let x = 0; x < w; x++){
-      const dx = x + .5 - cx, dy = y + .5 - cy, qx = Math.abs(dx) - ax, qy = Math.abs(dy) - ay;
-      let nx, ny, d;
-      if (qx > 0 && qy > 0){ const l = Math.hypot(qx, qy) || 1; d = raio - l; nx = qx / l; ny = qy / l; }
-      else if (qx > qy){ d = raio - qx; nx = 1; ny = 0; }
-      else { d = raio - qy; nx = 0; ny = 1; }
-      const t = d < aro ? Math.max(0, 1 - d / aro) : 0, f = t * t * 127;
-      const i = (y * w + x) * 4;
-      px[i] = 128 + Math.sign(dx) * nx * f; px[i + 1] = 128 + Math.sign(dy) * ny * f; px[i + 2] = 128; px[i + 3] = 255;
-    }
-    ctx.putImageData(img, 0, 0);
-    const mapa = document.getElementById('ev-mapa');
-    mapa.setAttribute('width', w); mapa.setAttribute('height', h);
-    mapa.setAttribute('href', cv.toDataURL());
-    document.getElementById('ev-desloc').setAttribute('scale', 46);
+    const raio = parseFloat(getComputedStyle(ev).borderTopLeftRadius) || 30;
+    aplicarLente('ev', w, h, raio, 34, 46);
   }
   new ResizeObserver(() => { if (ev.open) lente(); }).observe(ev);
   ev.addEventListener('close', () => {
