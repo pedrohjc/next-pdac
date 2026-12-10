@@ -716,12 +716,21 @@ summary .pm{border-radius:6px}
     background:linear-gradient(135deg,rgba(255,255,255,.85),rgba(255,255,255,.14) 22%,rgba(255,255,255,0) 45%,rgba(255,255,255,.06) 70%,rgba(255,255,255,.55));
     -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
   .nav-mob.open{opacity:1;visibility:visible;transform:none;transition:opacity .2s,transform .2s}
-  .nav-mob a{display:block;padding:13px 14px;border-radius:14px;font-size:17px}
-  .nav-mob a:active,.nav-mob a:focus-visible{background:rgba(255,255,255,.09)}
-  .nav-mob a.sub{padding:10px 14px 10px 28px;font-size:16px}
-  .nav-mob a.sub b{font-weight:500;color:rgba(233,237,245,.85)}
-  .nav-mob b{font-weight:600;color:var(--text)}
-  .nav-mob-grupo{padding:12px 14px 2px;color:rgba(233,237,245,.55);font-size:13px}
+  /* dentro do painel: as três seções principais em lista, e "A Next" numa grade 2x2 */
+  .nav-mob a{-webkit-tap-highlight-color:transparent}
+  .nav-mob a:focus-visible{outline-offset:-2px}
+  .nm-lista{display:grid}
+  .nm-lista a{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 12px;border-radius:14px;transition:background .2s}
+  .nm-lista a+a{position:relative}
+  .nm-lista a+a::before{content:"";position:absolute;top:0;left:12px;right:12px;height:1px;background:rgba(255,255,255,.08)}
+  .nm-lista a:active{background:rgba(255,255,255,.08)}
+  .nm-lista b{display:block;font-size:17px;font-weight:600;color:var(--text);letter-spacing:-.01em}
+  .nm-lista small{display:block;margin-top:2px;font-size:13.5px;color:rgba(233,237,245,.6)}
+  .nm-seta{flex:none;width:16px;height:16px;color:rgba(233,237,245,.45)}
+  .nm-grupo{margin:10px 12px 8px;padding-top:14px;border-top:1px solid rgba(255,255,255,.12);color:rgba(233,237,245,.55);font-size:13px}
+  .nm-grade{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:0 2px 2px}
+  .nm-grade a{display:flex;align-items:center;min-height:50px;padding:10px 14px;border-radius:14px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.08);font-size:15px;font-weight:500;color:var(--text);transition:background .2s}
+  .nm-grade a:active{background:rgba(255,255,255,.12)}
 }
 @media (prefers-reduced-motion:reduce){.nav-mob,.nav-mob.open,.nav-mob-btn i{transition:none}}
 </style>
@@ -757,14 +766,18 @@ summary .pm{border-radius:6px}
     </div>
   </div>
   <nav class="nav-mob" id="nav-mob" aria-label="Menu">
-    <a href="#missoes"><b>Missions</b></a>
-    <p class="nav-mob-grupo">About Next</p>
-    <a href="#tour" class="sub"><b>The experience</b></a>
-    <a href="#quem" class="sub"><b>About us</b></a>
-    <a href="#como" class="sub"><b>How it works</b></a>
-    <a href="#faq" class="sub"><b>FAQ</b></a>
-    <a href="#pacotes"><b>Packages</b></a>
-    <a href="#consultoria"><b>Consulting</b></a>
+    <div class="nm-lista">
+      <a href="#missoes"><span><b>Missions</b><small>Upcoming trade show calendar</small></span><svg class="nm-seta" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      <a href="#pacotes"><span><b>Packages</b><small>Ways to take part</small></span><svg class="nm-seta" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      <a href="#consultoria"><span><b>Consulting</b><small>Recruitment and team building</small></span><svg class="nm-seta" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    </div>
+    <p class="nm-grupo">About Next</p>
+    <div class="nm-grade">
+      <a href="#tour">The experience</a>
+      <a href="#quem">About us</a>
+      <a href="#como">How it works</a>
+      <a href="#faq">FAQ</a>
+    </div>
   </nav>
 </header>
 
