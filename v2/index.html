@@ -550,14 +550,18 @@ summary .pm{border-radius:6px}
   .phase,.phase+.phase{padding:36px 0;border-left:0;border-top:1px solid var(--line)}
   .phase:first-of-type{border-top:0}
   .phone-col{position:relative;top:0}
+  .pk-grid{gap:26px}
+  .f-top{grid-template-columns:1fr 1fr;gap:44px 30px;padding-top:70px}
+  .f-brand{grid-column:1/-1}
+}
+/* galeria em modo de arrastar: telas de toque até 1020px, ou qualquer tela até 640px.
+   Com mouse, a partir de 641px, ela continua andando para o lado com a rolagem da página. */
+@media (max-width:1020px) and (pointer:coarse),(max-width:640px){
   .tour{height:auto!important}
   .tour-sticky{position:relative;height:auto;padding:110px 0 0;gap:34px}
   .tour-track{width:100%;align-self:stretch;transform:none!important;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 32px 6px;scroll-padding:0 32px;scrollbar-width:none}
   .tour-track::-webkit-scrollbar{display:none}
   .tcard{scroll-snap-align:start;width:min(78vw,380px);height:min(110vw,500px)}
-  .pk-grid{gap:26px}
-  .f-top{grid-template-columns:1fr 1fr;gap:44px 30px;padding-top:70px}
-  .f-brand{grid-column:1/-1}
 }
 @media (max-width:640px){
   body{font-size:16px}
@@ -1370,7 +1374,9 @@ render();
   const tour = document.getElementById('tour'), track = document.getElementById('tour-track');
   const cards = [...track.children], bar = document.getElementById('tour-bar'), num = document.getElementById('tour-n');
   document.getElementById('tour-total').textContent = pad(cards.length);
-  const pinned = () => innerWidth > 1020;
+  // mesma regra do CSS: arrastar só em tela de toque até 1020px ou em qualquer tela até 640px
+  const modoArrastar = matchMedia('(max-width:1020px) and (pointer:coarse), (max-width:640px)');
+  const pinned = () => !modoArrastar.matches;
   function progress(p){
     bar.style.transform = `scaleX(${p})`;
     num.textContent = pad(Math.round(p * (cards.length - 1)) + 1);
@@ -1396,7 +1402,14 @@ render();
   }
   track.addEventListener('scroll', () => { if (!pinned()) progress(track.scrollLeft / Math.max(1, track.scrollWidth - track.clientWidth)); }, {passive:true});
   addEventListener('scroll', update, {passive:true});
-  addEventListener('resize', size);
+  // o "resize" às vezes chega antes do layout novo; por isso a medida sai no quadro seguinte
+  // e também quando a largura da página ou da faixa de fotos muda de fato
+  let pedido = 0;
+  const remedir = () => { cancelAnimationFrame(pedido); pedido = requestAnimationFrame(size); };
+  addEventListener('resize', remedir);
+  modoArrastar.addEventListener('change', size);
+  new ResizeObserver(remedir).observe(track);
+  new ResizeObserver(remedir).observe(document.documentElement);
   document.fonts.ready.then(size);
   size();
 })();
