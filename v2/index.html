@@ -390,6 +390,23 @@ a.f-next:hover{border-color:var(--orange)}
 .st-tba i{color:var(--dim)}
 .board-note{margin-top:16px;color:var(--dim);font-size:14px}
 .brow:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
+/* revisão V3 do Ramon */
+.tour-lead{margin-top:16px;color:var(--muted);font-size:clamp(15px,1.15vw,17px);line-height:1.55;max-width:80ch}
+.tour-head>div:first-child{flex:1;min-width:0}
+/* com o texto acima das fotos, os cards encolhem em telas baixas para tudo caber sem cortar */
+.tour-sticky{gap:30px}
+.tcard{height:min(58vh,520px,calc(100svh - 380px));min-height:300px}
+.lead .lead-q{display:block;margin-bottom:10px;color:var(--text);font-weight:600}
+.founders .quote{font-size:clamp(26px,2.9vw,42px);max-width:24ch}
+.f-copy p+p{margin-top:16px}
+.f-copy strong{color:var(--text);font-weight:600}
+.phase .tag{color:var(--orange2);background:rgba(234,104,13,.12);border-color:rgba(234,104,13,.45)}
+.pk ul{align-content:start}
+.pk li{color:#C2C7D4}
+.pk li strong{color:var(--text);font-weight:600}
+.pk-deleg{margin-top:22px;text-align:center;color:var(--muted)}
+.pk-deleg a{color:var(--orange2);font-weight:600}
+.pk-deleg a:hover{color:var(--text)}
 /* consultoria: segunda frente da Next, recrutamento e estruturação de equipes */
 .consult{background:var(--bg2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
 .consult .sec-head{grid-template-columns:1.35fr 1fr}
@@ -743,7 +760,7 @@ summary .pm{border-radius:6px}
       <div>
                 <h2 class="rv d1">Escolha seu<br>próximo <span class="accent">destino.</span></h2>
       </div>
-      <p class="lead rv d2">Toronto é a nossa base, e o PDAC, a nossa principal missão. A partir daqui, levamos sua empresa às feiras que movimentam mineração, alimentos e ingredientes no mundo.</p>
+      <p class="lead rv d2"><strong class="lead-q">Com quem sua empresa precisa conversar?</strong>A Next transforma esse objetivo em uma agenda de missão. Mapeamos empresas e instituições, conduzimos a prospecção e preparamos sua equipe para as reuniões confirmadas. Conforme o formato, também coordenamos visitas técnicas e acompanhamos os próximos passos.</p>
     </div>
     <div class="board rv" id="board">
       <div class="board-top">
@@ -785,6 +802,7 @@ summary .pm{border-radius:6px}
     <div class="wrap tour-head">
       <div>
                 <h2>Dias que podem<br>valer <span class="accent">um ano.</span></h2>
+        <p class="tour-lead">Uma feira pode render uma pilha de cartões e poucas conversas que realmente avançam. A Next começa a trabalhar antes do embarque. Entendemos o que sua empresa quer desenvolver, priorizamos quem vale encontrar e trabalhamos na confirmação das reuniões. Você chega sabendo com quem vai falar, o que apresentar e qual próximo passo faz sentido buscar.</p>
       </div>
       <div class="tour-count"><b id="tour-n">01</b>/ <span id="tour-total">06</span></div>
     </div>
@@ -824,8 +842,12 @@ summary .pm{border-radius:6px}
 <section class="sec founders" id="quem">
   <div class="wrap f-grid">
     <div>
-            <p class="quote rv d1">“Participar de uma feira internacional sem conhecer o ambiente é entrar em uma sala de negociação <em>sem pauta</em>.”</p>
-      <p class="f-copy rv d2">Moramos no Canadá há mais de nove anos e conhecemos de perto a dinâmica das feiras, reuniões e eventos de relacionamento. Preparamos cada missão para que sua empresa chegue com objetivos claros, contatos priorizados e próximos passos definidos.</p>
+            <p class="quote rv d1">Explorar um novo mercado é como chegar a uma cidade pela primeira vez. Quem conhece o lugar sabe onde vale parar e com quem vale conversar.</p>
+      <div class="f-copy rv d2">
+        <p>Somos <strong>Ramon Dias e Flávia Saleme</strong>, fundadores da Next. Moramos e trabalhamos por nove anos no Canadá, e nossa trajetória comercial também passa pelo desenvolvimento de negócios com empresas globais e locais. Participamos de feiras internacionais dos dois lados do balcão, como visitantes e expositores. Essa experiência nos deu uma visão prática de como preparar uma apresentação, escolher com quem vale conversar e dar continuidade a um contato depois que a feira acaba.</p>
+        <p>Criamos a Next para colocar essa experiência a serviço de empresas, associações e delegações. <strong>Começamos pelo que você quer desenvolver.</strong> Se a ideia é abrir mercado, buscamos compradores e distribuidores. Se o desafio é avaliar um fornecedor, estruturamos conversas técnicas e visitas a operações. Se a missão é apresentar um projeto, ajudamos a preparar a pauta e a identificar os interlocutores certos.</p>
+        <p>Nosso papel é fazer sua equipe chegar sabendo <strong>com quem vale falar, o que apresentar e qual próximo passo buscar</strong>. Preparamos a agenda antes da viagem, coordenamos a programação no destino e, conforme a missão, acompanhamos os desdobramentos na volta.</p>
+      </div>
     </div>
     <div class="rv d2">
       <div class="people">
@@ -854,21 +876,21 @@ summary .pm{border-radius:6px}
       <div class="progress"></div>
       <div class="phase">
         <div class="phase-icon" aria-hidden="true"><svg viewBox="0 0 32 32"><rect x="5" y="6" width="22" height="22" rx="3"/><path d="M10 3v6m12-6v6M5 13h22"/><path class="detail" d="m11 21 3 3 7-7"/></svg></div>
-        <div class="num">Antes da viagem</div>
+        <div class="num">Antes do embarque</div>
         <h3>Preparar</h3>
         <p>Entendemos seu objetivo, prospectamos os contatos certos e confirmamos as reuniões. Passagem, hospedagem e documentação ficam organizadas.</p>
         <div class="tags"><span class="tag">Diagnóstico</span><span class="tag">Agenda</span><span class="tag">Logística</span></div>
       </div>
       <div class="phase">
         <div class="phase-icon" aria-hidden="true"><svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="4"/><circle cx="6" cy="6" r="3"/><circle cx="26" cy="6" r="3"/><circle cx="6" cy="26" r="3"/><circle cx="26" cy="26" r="3"/><path class="detail" d="m8 8 5 5m6 0 5-5M8 24l5-5m6 0 5 5"/></svg></div>
-        <div class="num">Durante a feira</div>
+        <div class="num">Enquanto você está lá</div>
         <h3>Conectar</h3>
         <p>Dias de feira com agenda montada, leitura dos pavilhões e acesso aos eventos de relacionamento onde os negócios de verdade acontecem.</p>
         <div class="tags"><span class="tag">Reuniões</span><span class="tag">Eventos paralelos</span><span class="tag">Networking</span></div>
       </div>
       <div class="phase">
         <div class="phase-icon" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M5 5v23h23M10 22v-5m7 5V12m7 10V7"/><path class="detail" d="m9 12 8-7 6-1m-5 0h6v6"/></svg></div>
-        <div class="num">Depois da feira</div>
+        <div class="num">A agenda continua após o retorno</div>
         <h3>Converter</h3>
         <p>Follow-up de cada contato, próximos passos registrados e acompanhamento depois da viagem para manter as conversas vivas.</p>
         <div class="tags"><span class="tag">Follow-up</span><span class="tag">Relacionamento</span><span class="tag">Resultado</span></div>
@@ -882,20 +904,20 @@ summary .pm{border-radius:6px}
   <div class="wrap">
     <div class="sec-head">
       <div>
-                <h2 class="rv d1">Escolha o tamanho<br>da sua <span class="accent">missão.</span></h2>
+                <h2 class="rv d1">Escolha como sua<br>empresa vai <span class="accent">participar.</span></h2>
       </div>
-      <p class="lead rv d2">Valem para qualquer missão do calendário, e cada nível inclui o anterior. O investimento é sob consulta, montado a partir do seu objetivo e do tamanho do grupo.</p>
+      <p class="lead rv d2">Quer mapear o mercado, se reunir com potenciais clientes e parceiros ou levar uma delegação? A Next estrutura a missão em torno do seu objetivo. Você escolhe o formato, e nós montamos a proposta conforme a missão, o tamanho do grupo e o suporte que sua equipe precisa.</p>
     </div>
     <div class="pk-grid">
       <article class="pk rv">
         <div class="lvl"><i class="on"></i><i></i><i></i></div>
         <h3>Essencial</h3>
-        <p class="for">Para chegar preparado e aproveitar o evento ao máximo.</p>
+        <p class="for">Chegue sabendo onde vale estar e como usar seu tempo na feira.</p>
         <ul>
-          <li>Passagem, hotel e documentos orientados</li>
-          <li>Briefing e credenciamento</li>
-          <li>Roteiro pelos pavilhões</li>
-          <li>Curadoria de eventos paralelos</li>
+          <li><span><strong>Briefing antes da viagem</strong> com as oportunidades mais relevantes para o seu setor.</span></li>
+          <li><span><strong>Roteiro pelos pavilhões</strong> com expositores, áreas e atividades que valem sua atenção.</span></li>
+          <li><span><strong>Seleção de happy hours e encontros setoriais</strong> para ampliar seus contatos fora do pavilhão.</span></li>
+          <li><span><strong>Orientação de credenciamento, hospedagem e deslocamento</strong> para você chegar preparado.</span></li>
         </ul>
         <div class="price">Investimento sob consulta</div>
         <button class="btn btn-ghost" data-pkg="Experiência Essencial">Quero este</button>
@@ -906,10 +928,11 @@ summary .pm{border-radius:6px}
         <p class="for">Para voltar com conversas que viram proposta.</p>
         <ul>
           <li class="plus">Tudo do Essencial</li>
-          <li>Diagnóstico antes da viagem</li>
-          <li>Reuniões prospectadas e confirmadas</li>
-          <li>Agenda para até 3 pessoas</li>
-          <li>Acompanhamento diário</li>
+          <li><span><strong>Empresas e contatos mapeados para o seu objetivo</strong>, seja vender, buscar fornecedores ou desenvolver parcerias.</span></li>
+          <li><span><strong>Prospecção feita pela Next</strong>, com abordagem, convites e acompanhamento das confirmações.</span></li>
+          <li><span><strong>Pauta por reunião confirmada</strong>, com quem você vai falar, o que apresentar e o que vale encaminhar.</span></li>
+          <li><span><strong>Apoio da Next no destino</strong> para ajustar reuniões e dar sequência às conversas prioritárias.</span></li>
+          <li><span><strong>Registro dos contatos prioritários e dos próximos passos</strong> para sua equipe dar sequência na volta.</span></li>
         </ul>
         <div class="price">Investimento sob consulta</div>
         <button class="btn btn-primary" data-pkg="Agenda de Negócios">Quero este</button>
@@ -917,19 +940,20 @@ summary .pm{border-radius:6px}
       <article class="pk rv d2">
         <div class="lvl"><i class="on"></i><i class="on"></i><i class="on"></i></div>
         <h3>Missão Executiva</h3>
-        <p class="for">Para delegações e presença institucional.</p>
+        <p class="for">Conheça operações, fábricas e fornecedores de perto.</p>
         <ul>
-          <li class="plus">Tudo da Agenda de Negócios</li>
-          <li>Visitas técnicas no destino</li>
-          <li>Equipe bilíngue</li>
-          <li>Cobertura de marketing</li>
-          <li>Evento privado e continuidade pós-feira</li>
+          <li><span><strong>Visitas de campo, fábricas e centros técnicos</strong> para ver processos, equipamentos e soluções em operação.</span></li>
+          <li><span><strong>Encontros com fornecedores selecionados</strong> para discutir capacidade produtiva, controle de qualidade e condições de fornecimento.</span></li>
+          <li><span><strong>Reuniões com equipes técnicas e comerciais</strong> para avaliar aplicações, discutir projetos e definir o que vale testar ou cotar.</span></li>
+          <li><span><strong>Coordenação da agenda pela Next</strong> com preparação das visitas e suporte bilíngue conforme o escopo.</span></li>
+          <li><span><strong>Acompanhamento pós-missão</strong> para acompanhar amostras, testes e cotações acordados nas visitas.</span></li>
         </ul>
         <div class="price">Investimento sob consulta</div>
         <button class="btn btn-ghost" data-pkg="Missão Executiva">Quero este</button>
       </article>
     </div>
     <div class="pk-dots" aria-hidden="true"><i class="on"></i><i></i><i></i></div>
+    <p class="pk-deleg rv">Vai levar uma delegação? <a href="#missao">Solicite uma proposta institucional.</a></p>
     <div class="pk-extra rv">
       <div><strong>Agenda pós-feira.</strong> A feira termina, o trabalho continua: reuniões depois do evento e acompanhamento no destino.</div>
       <a href="#missao" class="mono" style="color:var(--orange2);white-space:nowrap">Saiba mais</a>
@@ -1069,20 +1093,36 @@ summary .pm{border-radius:6px}
     </div>
     <div class="rv d1">
       <details>
-        <summary>Quais documentos são necessários para viajar?<span class="pm"></span></summary>
-        <p>Os requisitos dependem do país de destino, da nacionalidade do viajante, da rota e do período da missão. Passaporte, visto, autorização eletrônica, comprovantes e outros documentos poderão ser exigidos. A Next orienta os participantes com antecedência e indica as fontes oficiais, mas a solicitação e a aprovação dos documentos dependem do viajante e das autoridades responsáveis.</p>
+        <summary>Ainda não escolhi a feira. Vocês podem ajudar?<span class="pm"></span></summary>
+        <p>Sim. Partimos do seu objetivo, do mercado que você quer desenvolver e de quem precisa encontrar.</p>
+      </details>
+      <details>
+        <summary>A Next marca reuniões antes da viagem?<span class="pm"></span></summary>
+        <p>Sim. Nos formatos com agenda de negócios, mapeamos interlocutores, enviamos convites e acompanhamos as confirmações. A participação dos convidados depende de aceite e disponibilidade.</p>
+      </details>
+      <details>
+        <summary>A Next organiza encontros fora da feira?<span class="pm"></span></summary>
+        <p>Conforme a missão, podemos indicar experiências de networking, articular recepções, encontros privados e visitas técnicas.</p>
+      </details>
+      <details>
+        <summary>O que acontece depois da feira?<span class="pm"></span></summary>
+        <p>Nos formatos com agenda comercial, organizamos os contatos e os compromissos. O relatório executivo e o acompanhamento ativo dos próximos passos seguem o que foi contratado.</p>
       </details>
       <details>
         <summary>Preciso falar inglês?<span class="pm"></span></summary>
-        <p>Ajuda, mas não é obrigatório. Na Missão Executiva a delegação conta com equipe bilíngue dimensionada conforme a agenda de reuniões.</p>
+        <p>O apoio bilíngue e a interpretação podem ser incluídos na proposta, conforme o destino e a programação.</p>
       </details>
       <details>
-        <summary>Com quanto tempo de antecedência devo fechar?<span class="pm"></span></summary>
-        <p>Quanto antes, melhor. Os hotéis perto das feiras lotam cedo, e as reuniões mais disputadas são agendadas com meses de antecedência.</p>
+        <summary>Posso ir sozinho ou levar minha equipe?<span class="pm"></span></summary>
+        <p>Podemos avaliar agendas individuais e missões em grupo. O formato depende da feira e de quantas agendas precisam ser coordenadas.</p>
       </details>
       <details>
-        <summary>Como devo me preparar para o destino?<span class="pm"></span></summary>
-        <p>O clima, o fuso horário, a moeda, o transporte e os costumes variam conforme a cidade e o período da missão. Antes da viagem, a Next fornece orientações práticas sobre vestuário, deslocamentos, localização da feira, horários, segurança e particularidades do destino.</p>
+        <summary>Vocês ajudam a preparar a apresentação da delegação?<span class="pm"></span></summary>
+        <p>Sim. Ajudamos a definir os materiais e a pauta de cada encontro, de acordo com cada perfil e objetivo. Também preparamos os representantes da delegação para apresentar seus projetos e conduzir as reuniões com clareza.</p>
+      </details>
+      <details>
+        <summary>Como recebo uma proposta?<span class="pm"></span></summary>
+        <p>Conte qual feira ou mercado interessa, o que sua empresa quer desenvolver e quantas pessoas devem participar. Com essas informações, indicamos o formato da missão.</p>
       </details>
     </div>
   </div>
@@ -1439,6 +1479,8 @@ render();
     travel = Math.max(0, track.offsetWidth - viewportWidth);
     tour.style.height = pinned() ? innerHeight + travel + 'px' : '';
     if (pinned()) track.scrollLeft = 0;
+    // saindo do modo preso (janela estreitou): tira o deslocamento das fotos e da faixa
+    else { track.style.transform = ''; cards.forEach(c => c.querySelector('img').style.transform = ''); }
     update();
   }
   function update(){

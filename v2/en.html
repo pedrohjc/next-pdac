@@ -390,6 +390,23 @@ a.f-next:hover{border-color:var(--orange)}
 .st-tba i{color:var(--dim)}
 .board-note{margin-top:16px;color:var(--dim);font-size:14px}
 .brow:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
+/* revisão V3 do Ramon */
+.tour-lead{margin-top:16px;color:var(--muted);font-size:clamp(15px,1.15vw,17px);line-height:1.55;max-width:80ch}
+.tour-head>div:first-child{flex:1;min-width:0}
+/* com o texto acima das fotos, os cards encolhem em telas baixas para tudo caber sem cortar */
+.tour-sticky{gap:30px}
+.tcard{height:min(58vh,520px,calc(100svh - 380px));min-height:300px}
+.lead .lead-q{display:block;margin-bottom:10px;color:var(--text);font-weight:600}
+.founders .quote{font-size:clamp(26px,2.9vw,42px);max-width:24ch}
+.f-copy p+p{margin-top:16px}
+.f-copy strong{color:var(--text);font-weight:600}
+.phase .tag{color:var(--orange2);background:rgba(234,104,13,.12);border-color:rgba(234,104,13,.45)}
+.pk ul{align-content:start}
+.pk li{color:#C2C7D4}
+.pk li strong{color:var(--text);font-weight:600}
+.pk-deleg{margin-top:22px;text-align:center;color:var(--muted)}
+.pk-deleg a{color:var(--orange2);font-weight:600}
+.pk-deleg a:hover{color:var(--text)}
 /* consultoria: segunda frente da Next, recrutamento e estruturação de equipes */
 .consult{background:var(--bg2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
 .consult .sec-head{grid-template-columns:1.35fr 1fr}
@@ -743,7 +760,7 @@ summary .pm{border-radius:6px}
       <div>
                 <h2 class="rv d1">Choose your<br>next <span class="accent">destination.</span></h2>
       </div>
-      <p class="lead rv d2">Toronto is our home base, and PDAC is our flagship mission. From here, we take your company to the trade shows that move mining, food and ingredients around the world.</p>
+      <p class="lead rv d2"><strong class="lead-q">Who does your company need to talk to?</strong>Next turns that goal into a mission agenda. We map companies and institutions, run the prospecting and prepare your team for the confirmed meetings. Depending on the format, we also coordinate technical visits and follow up on next steps.</p>
     </div>
     <div class="board rv" id="board">
       <div class="board-top">
@@ -785,6 +802,7 @@ summary .pm{border-radius:6px}
     <div class="wrap tour-head">
       <div>
                 <h2>Days that can be worth<br><span class="accent">a whole year.</span></h2>
+        <p class="tour-lead">A trade show can leave you with a stack of business cards and few conversations that actually move forward. Next starts working before you fly. We understand what your company wants to develop, prioritize who is worth meeting and work on confirming the meetings. You arrive knowing who you’ll talk to, what to present and which next step makes sense to pursue.</p>
       </div>
       <div class="tour-count"><b id="tour-n">01</b>/ <span id="tour-total">06</span></div>
     </div>
@@ -824,8 +842,12 @@ summary .pm{border-radius:6px}
 <section class="sec founders" id="quem">
   <div class="wrap f-grid">
     <div>
-            <p class="quote rv d1">“Attending an international trade show without knowing the terrain is like walking into a negotiation <em>without an agenda</em>.”</p>
-      <p class="f-copy rv d2">We have lived in Canada for more than nine years and know first-hand how trade shows, meetings and networking events work. We prepare every mission so your company arrives with clear goals, prioritized contacts and defined next steps.</p>
+            <p class="quote rv d1">Exploring a new market is like arriving in a city for the first time. Someone who knows the place knows where to stop and who is worth talking to.</p>
+      <div class="f-copy rv d2">
+        <p>We are <strong>Ramon Dias and Flávia Saleme</strong>, the founders of Next. We lived and worked in Canada for nine years, and our commercial background includes business development with global and local companies. We have attended international trade shows from both sides of the booth, as visitors and as exhibitors. That experience gave us a practical sense of how to prepare a pitch, choose who is worth talking to and keep a contact going after the show ends.</p>
+        <p>We created Next to put that experience to work for companies, associations and delegations. <strong>We start with what you want to develop.</strong> If the goal is to open a market, we look for buyers and distributors. If the challenge is to evaluate a supplier, we set up technical conversations and site visits. If the mission is to present a project, we help prepare the agenda and identify the right people to talk to.</p>
+        <p>Our role is to make sure your team arrives knowing <strong>who is worth talking to, what to present and which next step to pursue</strong>. We prepare the agenda before the trip, coordinate the program at the destination and, depending on the mission, follow up on the outcomes once you’re back.</p>
+      </div>
     </div>
     <div class="rv d2">
       <div class="people">
@@ -854,21 +876,21 @@ summary .pm{border-radius:6px}
       <div class="progress"></div>
       <div class="phase">
         <div class="phase-icon" aria-hidden="true"><svg viewBox="0 0 32 32"><rect x="5" y="6" width="22" height="22" rx="3"/><path d="M10 3v6m12-6v6M5 13h22"/><path class="detail" d="m11 21 3 3 7-7"/></svg></div>
-        <div class="num">Before the trip</div>
+        <div class="num">Before departure</div>
         <h3>Prepare</h3>
         <p>We map your goals, prospect the right contacts and confirm your meetings. Flights, accommodation and travel documents are organized.</p>
         <div class="tags"><span class="tag">Assessment</span><span class="tag">Agenda</span><span class="tag">Logistics</span></div>
       </div>
       <div class="phase">
         <div class="phase-icon" aria-hidden="true"><svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="4"/><circle cx="6" cy="6" r="3"/><circle cx="26" cy="6" r="3"/><circle cx="6" cy="26" r="3"/><circle cx="26" cy="26" r="3"/><path class="detail" d="m8 8 5 5m6 0 5-5M8 24l5-5m6 0 5 5"/></svg></div>
-        <div class="num">During the show</div>
+        <div class="num">While you’re there</div>
         <h3>Connect</h3>
         <p>Show days with a ready-made agenda, a guided read of the halls and access to the networking events where real deals happen.</p>
         <div class="tags"><span class="tag">Meetings</span><span class="tag">Side events</span><span class="tag">Networking</span></div>
       </div>
       <div class="phase">
         <div class="phase-icon" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M5 5v23h23M10 22v-5m7 5V12m7 10V7"/><path class="detail" d="m9 12 8-7 6-1m-5 0h6v6"/></svg></div>
-        <div class="num">After the show</div>
+        <div class="num">The agenda continues after you return</div>
         <h3>Convert</h3>
         <p>Follow-up on every contact, documented next steps and support after the trip to keep conversations alive.</p>
         <div class="tags"><span class="tag">Follow-up</span><span class="tag">Relationships</span><span class="tag">Results</span></div>
@@ -882,20 +904,20 @@ summary .pm{border-radius:6px}
   <div class="wrap">
     <div class="sec-head">
       <div>
-                <h2 class="rv d1">Choose the size<br>of your <span class="accent">mission.</span></h2>
+                <h2 class="rv d1">Choose how your<br>company will <span class="accent">take part.</span></h2>
       </div>
-      <p class="lead rv d2">Available for every mission on the calendar, and each tier includes the one before it. Pricing is on request, tailored to your goals and the size of your group.</p>
+      <p class="lead rv d2">Want to map the market, meet potential clients and partners or bring a delegation? Next builds the mission around your goal. You choose the format, and we put together the proposal based on the mission, the size of the group and the support your team needs.</p>
     </div>
     <div class="pk-grid">
       <article class="pk rv">
         <div class="lvl"><i class="on"></i><i></i><i></i></div>
         <h3>Essential</h3>
-        <p class="for">Arrive prepared and make the most of the event.</p>
+        <p class="for">Arrive knowing where to be and how to use your time at the show.</p>
         <ul>
-          <li>Flight, hotel and travel document guidance</li>
-          <li>Briefing and registration</li>
-          <li>Guided route through the halls</li>
-          <li>Curated side events</li>
+          <li><span><strong>Pre-trip briefing</strong> on the most relevant opportunities for your sector.</span></li>
+          <li><span><strong>Route through the halls</strong> with the exhibitors, areas and activities worth your attention.</span></li>
+          <li><span><strong>Selected happy hours and industry gatherings</strong> to expand your contacts beyond the show floor.</span></li>
+          <li><span><strong>Guidance on registration, lodging and getting around</strong> so you arrive prepared.</span></li>
         </ul>
         <div class="price">Pricing on request</div>
         <button class="btn btn-ghost" data-pkg="Essential Experience">I want this</button>
@@ -906,10 +928,11 @@ summary .pm{border-radius:6px}
         <p class="for">Come home with conversations that turn into proposals.</p>
         <ul>
           <li class="plus">Everything in Essential</li>
-          <li>Pre-trip assessment</li>
-          <li>Prospected and confirmed meetings</li>
-          <li>Agenda for up to 3 people</li>
-          <li>Daily on-site support</li>
+          <li><span><strong>Companies and contacts mapped to your goal</strong>, whether selling, sourcing suppliers or building partnerships.</span></li>
+          <li><span><strong>Prospecting done by Next</strong>, including outreach, invitations and follow-up on confirmations.</span></li>
+          <li><span><strong>An agenda for each confirmed meeting</strong>: who you’ll talk to, what to present and what is worth moving forward.</span></li>
+          <li><span><strong>Next support at the destination</strong> to adjust meetings and keep priority conversations moving.</span></li>
+          <li><span><strong>A record of priority contacts and next steps</strong> so your team can follow through once back.</span></li>
         </ul>
         <div class="price">Pricing on request</div>
         <button class="btn btn-primary" data-pkg="Business Agenda">I want this</button>
@@ -917,19 +940,20 @@ summary .pm{border-radius:6px}
       <article class="pk rv d2">
         <div class="lvl"><i class="on"></i><i class="on"></i><i class="on"></i></div>
         <h3>Executive Mission</h3>
-        <p class="for">For delegations and institutional presence.</p>
+        <p class="for">See operations, factories and suppliers up close.</p>
         <ul>
-          <li class="plus">Everything in Business Agenda</li>
-          <li>Technical visits at the destination</li>
-          <li>Bilingual team</li>
-          <li>Marketing coverage</li>
-          <li>Private event and post-show continuity</li>
+          <li><span><strong>Field, factory and technical centre visits</strong> to see processes, equipment and solutions in operation.</span></li>
+          <li><span><strong>Meetings with selected suppliers</strong> to discuss production capacity, quality control and supply terms.</span></li>
+          <li><span><strong>Meetings with technical and sales teams</strong> to assess applications, discuss projects and decide what is worth testing or quoting.</span></li>
+          <li><span><strong>Agenda coordinated by Next</strong>, with visit preparation and bilingual support depending on scope.</span></li>
+          <li><span><strong>Post-mission follow-up</strong> on the samples, tests and quotes agreed during the visits.</span></li>
         </ul>
         <div class="price">Pricing on request</div>
         <button class="btn btn-ghost" data-pkg="Executive Mission">I want this</button>
       </article>
     </div>
     <div class="pk-dots" aria-hidden="true"><i class="on"></i><i></i><i></i></div>
+    <p class="pk-deleg rv">Bringing a delegation? <a href="#missao">Request an institutional proposal.</a></p>
     <div class="pk-extra rv">
       <div><strong>Post-show Agenda.</strong> The show ends, the work goes on: follow-up meetings after the event and ongoing support at the destination.</div>
       <a href="#missao" class="mono" style="color:var(--orange2);white-space:nowrap">Learn more</a>
@@ -1069,20 +1093,36 @@ summary .pm{border-radius:6px}
     </div>
     <div class="rv d1">
       <details>
-        <summary>What documents do I need to travel?<span class="pm"></span></summary>
-        <p>Requirements depend on the destination country, the traveller’s nationality, the route and the dates of the mission. A passport, visa, electronic travel authorization, supporting documents and more may be required. Next guides participants well in advance and points to the official sources, but applying for and obtaining the documents is up to each traveller and the relevant authorities.</p>
+        <summary>I haven’t chosen a trade show yet. Can you help?<span class="pm"></span></summary>
+        <p>Yes. We start from your goal, the market you want to develop and who you need to meet.</p>
+      </details>
+      <details>
+        <summary>Does Next set up meetings before the trip?<span class="pm"></span></summary>
+        <p>Yes. In the formats with a business agenda, we map contacts, send invitations and follow up on confirmations. Attendance depends on each invitee’s acceptance and availability.</p>
+      </details>
+      <details>
+        <summary>Does Next organize meetings outside the show?<span class="pm"></span></summary>
+        <p>Depending on the mission, we can recommend networking experiences and arrange receptions, private meetings and technical visits.</p>
+      </details>
+      <details>
+        <summary>What happens after the show?<span class="pm"></span></summary>
+        <p>In the formats with a business agenda, we organize the contacts and commitments. The executive report and active follow-up on next steps depend on what was contracted.</p>
       </details>
       <details>
         <summary>Do I need to speak English?<span class="pm"></span></summary>
-        <p>It helps, but it isn’t required. The Executive Mission includes a bilingual team sized to your meeting agenda.</p>
+        <p>Bilingual support and interpreting can be included in the proposal, depending on the destination and the program.</p>
       </details>
       <details>
-        <summary>How far in advance should I book?<span class="pm"></span></summary>
-        <p>The earlier, the better. Hotels near the trade shows sell out early, and the most sought-after meetings are booked months ahead.</p>
+        <summary>Can I go on my own or bring my team?<span class="pm"></span></summary>
+        <p>We can look at individual agendas and group missions. The format depends on the show and how many agendas need to be coordinated.</p>
       </details>
       <details>
-        <summary>How should I prepare for the destination?<span class="pm"></span></summary>
-        <p>Weather, time zone, currency, transport and customs vary with the city and the time of year. Before the trip, Next provides practical guidance on clothing, getting around, the venue location, schedules, safety and the particulars of each destination.</p>
+        <summary>Do you help prepare the delegation’s presentation?<span class="pm"></span></summary>
+        <p>Yes. We help define the materials and agenda for each meeting, based on each profile and goal. We also prepare the delegation’s representatives to present their projects and run meetings clearly.</p>
+      </details>
+      <details>
+        <summary>How do I get a proposal?<span class="pm"></span></summary>
+        <p>Tell us which show or market interests you, what your company wants to develop and how many people will take part. With that, we recommend the mission format.</p>
       </details>
     </div>
   </div>
@@ -1439,6 +1479,8 @@ render();
     travel = Math.max(0, track.offsetWidth - viewportWidth);
     tour.style.height = pinned() ? innerHeight + travel + 'px' : '';
     if (pinned()) track.scrollLeft = 0;
+    // saindo do modo preso (janela estreitou): tira o deslocamento das fotos e da faixa
+    else { track.style.transform = ''; cards.forEach(c => c.querySelector('img').style.transform = ''); }
     update();
   }
   function update(){
