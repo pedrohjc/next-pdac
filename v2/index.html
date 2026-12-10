@@ -690,9 +690,12 @@ summary .pm{border-radius:6px}
 .nav-panel a:focus-visible{outline-offset:-2px}
 .nav-panel b{display:block;color:var(--text);font-weight:600;font-size:15px}
 .nav-panel span{display:block;margin-top:2px;color:rgba(233,237,245,.66);font-size:13.5px;line-height:1.4;white-space:normal}
-/* idioma: um link discreto para a outra versão */
-.lang-link{padding:8px 6px;font-family:var(--mono);font-size:12.5px;letter-spacing:.08em;color:var(--muted);transition:color .2s}
-.lang-link:hover{color:var(--text)}
+/* idioma: chave PT/EN */
+.lang{display:inline-flex;padding:3px;border:1px solid var(--line2);border-radius:999px;font-size:11.5px;letter-spacing:.08em}
+.lang a{padding:7px 11px;border-radius:999px;color:var(--muted);transition:color .2s,background .2s}
+.lang a:hover{color:var(--text)}
+.lang a.on{background:var(--text);color:var(--bg);box-shadow:inset 0 -2px var(--blue)}
+.lang,.lang a{border-radius:6px}
 @media (prefers-reduced-motion:reduce){.nav-panel,.nav-dd.open .nav-panel,.nav-dd-btn svg{transition:none}}
 </style>
 </head>
@@ -721,7 +724,7 @@ summary .pm{border-radius:6px}
       <li><a href="#consultoria">Consultoria</a></li>
     </ul>
     <div class="nav-r">
-      <a class="lang-link" href="en.html" hreflang="en" lang="en" aria-label="English version">EN</a>
+      <div class="lang mono" aria-label="Idioma"><a href="index.html" class="on" hreflang="pt-BR">PT</a><a href="en.html" hreflang="en">EN</a></div>
       <a href="#missao" class="btn btn-primary"><svg><use href="#wa"/></svg><span>Monte sua missão</span></a>
     </div>
   </div>
