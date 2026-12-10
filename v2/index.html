@@ -69,8 +69,12 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--orange2);outline-of
 header{position:fixed;top:0;left:0;right:0;z-index:50;transition:background .3s,border-color .3s,backdrop-filter .3s;border-bottom:1px solid transparent}
 header.scrolled{background:rgba(10,14,27,.72);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-color:var(--line)}
 .nav{display:flex;align-items:center;justify-content:space-between;height:76px}
-.nav ul{display:flex;gap:34px;list-style:none;font-size:15px;color:var(--muted)}
+.nav ul{display:flex;gap:28px;list-style:none;font-size:15px;color:var(--muted)}
 .nav ul a:hover{color:var(--text)}
+.nav ul a{white-space:nowrap}
+/* com 7 itens no menu: em telas médias ele fica mais compacto e o botão vira só o ícone */
+@media (max-width:1240px){.nav ul{gap:20px;font-size:14px}}
+@media (max-width:1140px){.nav .btn span{display:none}.nav .nav-r .btn{width:44px;padding:0;justify-content:center}}
 .nav .btn{height:44px;padding:0 20px;font-size:14px}
 .nav-r{display:flex;align-items:center;gap:12px}
 .lang{display:inline-flex;padding:3px;border:1px solid var(--line2);border-radius:999px;font-size:11.5px;letter-spacing:.08em}
@@ -386,6 +390,19 @@ a.f-next:hover{border-color:var(--orange)}
 .st-tba i{color:var(--dim)}
 .board-note{margin-top:16px;color:var(--dim);font-size:14px}
 .brow:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
+/* consultoria: segunda frente da Next, recrutamento e estruturação de equipes */
+.consult{background:var(--bg2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.consult .sec-head{grid-template-columns:1.35fr 1fr}
+.consult h2{font-size:clamp(30px,3.1vw,44px)}
+.consult-grid{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:start}
+.consult-copy p{color:var(--muted);max-width:54ch}
+.consult-copy p+p{margin-top:18px}
+.consult-copy .btn{margin-top:34px}
+.consult-card{padding:34px 34px 20px;border:1px solid var(--line2);border-radius:10px;background:var(--bg)}
+.consult-card>p{font-size:19px;line-height:1.55;color:var(--text)}
+.consult-card ul{list-style:none;margin-top:26px}
+.consult-card li{display:flex;align-items:center;gap:14px;padding:15px 0;border-top:1px solid var(--line);font-weight:600}
+.consult-card li svg{flex:none;width:12px;height:16px;color:var(--orange2)}
 /* cartão da feira: "vidro líquido" que abre ao tocar numa linha do painel.
    Camadas: vidro (fundo quase transparente + desfoque) e borda de luz (::before).
    No Chrome/Edge a borda também entorta o que está atrás, como uma lente (filtro #ev-lente, montado no JS). */
@@ -544,7 +561,7 @@ summary .pm{border-radius:6px}
   .hero-bg::after{background:linear-gradient(180deg,rgba(10,14,27,.72) 0%,rgba(10,14,27,.82) 55%,var(--bg) 100%)}
   .globe-hint,.gstat{display:none}
   .hero-stats{display:block}
-  .sec-head,.f-grid,.b-grid,.faq-grid{grid-template-columns:1fr;gap:40px}
+  .sec-head,.consult .sec-head,.f-grid,.b-grid,.faq-grid,.consult-grid{grid-template-columns:1fr;gap:40px}
   .sec-head .lead{justify-self:start}
   .phases,.pk-grid{grid-template-columns:1fr}
   .phase,.phase+.phase{padding:36px 0;border-left:0;border-top:1px solid var(--line)}
@@ -592,6 +609,8 @@ summary .pm{border-radius:6px}
   /* mobile: ritmo mais curto entre seções */
   .sec{padding:76px 0}
   .sec-head{margin-bottom:44px;gap:22px}
+  .consult-card{padding:26px 22px 12px}
+  .consult-card>p{font-size:17px}
   .tour-sticky{padding-top:76px}
   .final{padding:110px 0 90px}
   .hero{padding:96px 0 40px}
@@ -660,6 +679,7 @@ summary .pm{border-radius:6px}
       <li><a href="#quem">Quem somos</a></li>
       <li><a href="#como">Como funciona</a></li>
       <li><a href="#pacotes">Pacotes</a></li>
+      <li><a href="#consultoria">Consultoria</a></li>
       <li><a href="#faq">Dúvidas</a></li>
     </ul>
     <div class="nav-r">
@@ -1012,6 +1032,35 @@ summary .pm{border-radius:6px}
   </div>
 </section>
 
+<!-- CONSULTORIA -->
+<section class="sec consult" id="consultoria">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <div class="eyebrow rv">Consultoria &amp; Desenvolvimento de Negócios</div>
+        <h2 class="rv d1">Conectamos mercados.<br>Desenvolvemos negócios.<br><span class="accent">Aproximamos talentos.</span></h2>
+      </div>
+      <p class="lead rv d2">A expansão empresarial não acontece apenas pela abertura de novos mercados, mas também pela capacidade de estruturar equipes que sustentem esse crescimento.</p>
+    </div>
+    <div class="consult-grid">
+      <div class="consult-copy rv">
+        <p>Complementando nossa atuação em missões empresariais e desenvolvimento de negócios internacionais, a Next oferece consultoria em recrutamento e estruturação de equipes no Brasil e no exterior.</p>
+        <p>Com uma perspectiva internacional e conhecimento das particularidades de diferentes mercados, apoiamos empresas que buscam crescer, independentemente de onde estejam ou de onde queiram chegar.</p>
+        <a class="btn btn-primary js-wa-consult" target="_blank" rel="noopener"><svg><use href="#wa"/></svg>Falar sobre consultoria</a>
+      </div>
+      <div class="consult-card rv d1">
+        <p>Assessoramos empresas na identificação de talentos, no planejamento de contratações e no desenvolvimento de estratégias para fortalecer suas operações, acessar novos mercados e construir equipes alinhadas aos seus objetivos de negócio.</p>
+        <ul>
+          <li><svg aria-hidden="true"><use href="#chev"/></svg>Identificação de talentos</li>
+          <li><svg aria-hidden="true"><use href="#chev"/></svg>Planejamento de contratações</li>
+          <li><svg aria-hidden="true"><use href="#chev"/></svg>Estruturação de equipes</li>
+          <li><svg aria-hidden="true"><use href="#chev"/></svg>No Brasil e no exterior</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- FAQ -->
 <section class="sec" id="faq">
   <div class="wrap faq-grid">
@@ -1073,6 +1122,7 @@ summary .pm{border-radius:6px}
           <li><a href="#quem">Quem somos</a></li>
           <li><a href="#como">Como funciona</a></li>
           <li><a href="#pacotes">Pacotes</a></li>
+          <li><a href="#consultoria">Consultoria</a></li>
           <li><a href="#faq">Dúvidas</a></li>
         </ul>
       </nav>
@@ -1120,6 +1170,7 @@ const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
 // textos gerados pelo script (a versão em inglês troca estas linhas)
 const TXT = {
   waPadrao: 'Olá, Next! Quero saber mais sobre as missões internacionais.',
+  waConsultoria: 'Olá, Next! Quero saber mais sobre a consultoria em recrutamento e estruturação de equipes.',
   status: {next:'PRÓXIMA', soon:'EM BREVE', tba:'A DEFINIR', sched:'PROGRAMADA'},
   missaoLinha: m => `Tenho interesse na missão *${m}*.`,
   missaoIndefinida: 'Quero conhecer as próximas missões da Next.',
@@ -1130,6 +1181,7 @@ const TXT = {
 
 const waLink = text => `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`;
 document.querySelectorAll('.js-wa').forEach(a => a.href = waLink(TXT.waPadrao));
+document.querySelectorAll('.js-wa-consult').forEach(a => a.href = waLink(TXT.waConsultoria));
 
 // ===== Missões: números do calendário =====
 const PROXIMAS = M.proximas();
